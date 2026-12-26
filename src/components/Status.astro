@@ -1,0 +1,12 @@
+---
+interface Props {
+  live?: boolean;
+}
+
+const { live = true } = Astro.props;
+---
+
+<p class="flex items-center gap-2 text-sm font-medium">
+  <span class:list={['size-2.5 rounded-full', live ? 'bg-lime' : 'border-2 border-current']} aria-hidden="true"></span>
+  <slot />
+</p>

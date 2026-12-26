@@ -1,0 +1,24 @@
+---
+interface Props {
+  action: string;
+}
+
+const { action } = Astro.props;
+// Fragmento del ejemplo público de mirna-fe (broadcastServerSample.txt).
+const code = `wss.on('connection', (ws) => {
+  ws.on('message', (message) => {
+    wss.clients.forEach((client) => {
+      client.send(message)
+    })
+  })
+})`;
+---
+
+<div class="overflow-hidden rounded-xl bg-white shadow-[0_18px_40px_-18px_rgb(32_30_71/0.45)]" aria-hidden="true">
+  <pre class="overflow-x-auto p-5 font-mono text-[13px] leading-relaxed sm:p-7 sm:text-[15px]">{code}</pre>
+  <div class="flex flex-wrap items-center gap-3 border-t border-silver px-5 py-4 sm:px-7">
+    <span class="rounded-full bg-navy px-4 py-1.5 text-sm font-semibold text-white">{action}</span>
+    <span class="font-mono text-[13px] sm:text-[15px]">wss://…/usuario/proyecto</span>
+    <span class="ml-auto size-2.5 rounded-full bg-lime"></span>
+  </div>
+</div>

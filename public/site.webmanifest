@@ -1,7 +1,7 @@
 {
-  "name": "Durazno Labs",
+  "name": "Durazno",
   "short_name": "Durazno",
-  "description": "R&D company exploring cutting-edge technology. Generative AI meets Cybersecurity.",
+  "description": "Software a la medida: plataformas web, nube e inteligencia artificial.",
   "icons": [
     {
       "src": "/android-chrome-192x192.png",
@@ -15,7 +15,7 @@
     }
   ],
   "theme_color": "#201E47",
-  "background_color": "#201E47",
+  "background_color": "#FFFFFF",
   "display": "standalone",
   "start_url": "/"
 }

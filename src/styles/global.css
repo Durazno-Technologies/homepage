@@ -5,16 +5,45 @@
   --color-lime: #7DD934;
   --color-navy: #201E47;
   --color-silver: #E3E3E3;
+  --color-mist: #F3F2F7;
 
-  --font-family-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Figtree Variable', system-ui, -apple-system, sans-serif;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 1.5rem;
   }
 
   body {
-    @apply bg-navy text-silver antialiased;
+    @apply bg-white text-navy font-sans antialiased;
   }
+
+  h1, h2, h3 {
+    @apply font-bold tracking-tight text-balance;
+  }
+
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@utility wrap {
+  @apply mx-auto w-full max-w-[1240px] px-5 sm:px-8;
+}
+
+@utility button {
+  @apply inline-flex min-h-12 items-center justify-center rounded-full px-6 font-semibold transition-colors;
+}
+
+@utility window {
+  @apply block h-auto rounded-lg shadow-[0_18px_40px_-12px_rgb(32_30_71/0.55)] sm:rounded-xl;
 }

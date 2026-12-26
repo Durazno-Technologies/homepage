@@ -1,0 +1,189 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import Status from './Status.astro';
+import GosFlow from './GosFlow.astro';
+import SocketEditor from './SocketEditor.astro';
+import DuelBoard from './DuelBoard.astro';
+import logoColor from '../assets/logos/logo-color.svg?url';
+import logoWhite from '../assets/logos/logo-white-lime.svg?url';
+import rexo from '../assets/proyectos/rexo.webp';
+import stegi from '../assets/proyectos/stegi.webp';
+import mirna from '../assets/proyectos/mirna.webp';
+import { capabilities, copy, email, products, social, type Lang } from '../data/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = copy[lang];
+const mailto = `mailto:${email}?subject=${encodeURIComponent(t.contact.subject)}`;
+const external = { target: '_blank', rel: 'noopener' };
+---
+
+<Layout lang={lang} title={t.title} description={t.description}>
+  <a href="#contenido" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-white focus:p-3">{t.skip}</a>
+
+  <div class="overflow-hidden bg-mist">
+    <header class="wrap flex items-center justify-between gap-4 py-5 sm:py-7">
+      <a href={lang === 'es' ? '/' : '/en/'}>
+        <img src={logoColor} alt="Durazno" width="154" height="30" class="h-7 w-auto sm:h-8" />
+      </a>
+      <nav class="flex items-center gap-1 font-semibold sm:gap-3">
+        <a href="#proyectos" class="hidden px-3 py-3 hover:underline sm:block">{t.nav.projects}</a>
+        <a href="#servicios" class="hidden px-3 py-3 hover:underline sm:block">{t.nav.services}</a>
+        <a href="#contacto" class="px-3 py-3 hover:underline">{t.nav.contact}</a>
+        <a href={t.otherLang.href} hreflang={lang === 'es' ? 'en' : 'es'} aria-label={t.otherLang.label} class="px-3 py-3 hover:underline">{t.otherLang.short}</a>
+      </nav>
+    </header>
+
+    <section class="wrap grid items-center gap-12 pt-8 pb-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:pt-12 lg:pb-24">
+      <div>
+        <h1 class="text-[2.6rem] leading-[1.03] sm:text-6xl lg:text-[4rem]">{t.hero.title}</h1>
+        <p class="mt-6 max-w-[34rem] text-lg leading-relaxed font-medium sm:text-xl">{t.hero.text}</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href={mailto} class="button bg-navy text-white hover:bg-[#12112e]">{t.hero.cta}</a>
+          <a href="#proyectos" class="button border-2 border-navy hover:bg-navy hover:text-white">{t.hero.secondary}</a>
+        </div>
+      </div>
+      <div class="relative pb-[27%] lg:-mr-24 xl:-mr-32">
+        <Image src={rexo} alt={`${t.screenshot} Rexo`} widths={[640, 960, 1600]} sizes="(min-width: 1024px) 800px, 92vw" loading="eager" fetchpriority="high" class="window w-full" />
+        <Image src={stegi} alt={`${t.screenshot} Stegi`} widths={[400, 800]} sizes="(min-width: 1024px) 340px, 42vw" loading="eager" class="window absolute bottom-0 left-[4%] w-[42%]" />
+        <Image src={mirna} alt={`${t.screenshot} Mirna`} widths={[400, 800]} sizes="(min-width: 1024px) 370px, 45vw" loading="eager" class="window absolute right-[6%] bottom-[7%] w-[45%]" />
+      </div>
+    </section>
+  </div>
+
+  <main id="contenido">
+    <section id="proyectos" class="wrap py-16 sm:py-24">
+      <h2 class="text-4xl sm:text-5xl">{t.clients.title}</h2>
+
+      <article class="mt-10 grid items-center gap-8 sm:mt-14 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-14">
+        <div class="rounded-2xl bg-[#FBF1BF] p-5 sm:p-10">
+          <Image src={rexo} alt={`${t.screenshot} Rexo`} widths={[640, 1280]} sizes="(min-width: 1024px) 640px, 88vw" class="window w-full" />
+        </div>
+        <div>
+          <Status>{t.status.live}</Status>
+          <h3 class="mt-3 text-3xl sm:text-4xl">Rexo</h3>
+          <p class="mt-3 text-lg leading-relaxed">{t.clients.rexo.summary}</p>
+          <ul class="mt-5 divide-y divide-silver border-y border-silver">
+            {t.clients.rexo.points.map((point) => <li class="py-3">{point}</li>)}
+          </ul>
+          <p class="mt-4 text-sm text-navy/75">Go, Svelte, Python, PostgreSQL, AWS</p>
+          <a href="https://rexo.com.mx" {...external} class="button mt-6 bg-navy text-white hover:bg-[#12112e]">{t.visit} rexo.com.mx</a>
+        </div>
+      </article>
+
+      <article class="mt-16 grid items-center gap-8 sm:mt-24 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">
+        <div class="order-2 lg:order-1">
+          <Status>{t.status.private}</Status>
+          <h3 class="mt-3 text-3xl sm:text-4xl">GoS</h3>
+          <p class="mt-3 text-lg leading-relaxed">{t.clients.gos.summary}</p>
+          <ul class="mt-5 divide-y divide-silver border-y border-silver">
+            {t.clients.gos.points.map((point) => <li class="py-3">{point}</li>)}
+          </ul>
+          <p class="mt-4 text-sm text-navy/75">Next.js, Node.js, Go, Terraform, AWS</p>
+        </div>
+        <div class="order-1 rounded-2xl bg-[#DDE4FC] p-6 sm:p-12 lg:order-2">
+          <GosFlow steps={t.clients.gos.steps} />
+        </div>
+      </article>
+    </section>
+
+    <section class="bg-mist py-16 sm:py-24">
+      <div class="wrap">
+        <h2 class="text-4xl sm:text-5xl">{t.products.title}</h2>
+        <p class="mt-4 max-w-[38rem] text-lg leading-relaxed">{t.products.text}</p>
+        <div class="mt-10 grid gap-x-8 gap-y-14 sm:mt-14 md:grid-cols-2">
+          {products.map((product) => (
+            <article>
+              <a href={product.url} {...external} class="group block" aria-label={`${t.visit} ${product.name}`}>
+                <div class="flex aspect-[16/10] items-center overflow-hidden rounded-2xl p-6 sm:p-9" style={`background:${product.ground}`}>
+                  <Image src={product.image} alt={`${t.screenshot} ${product.name}`} widths={[500, 1000]} sizes="(min-width: 768px) 520px, 84vw" class="window max-h-full w-full object-cover object-top transition-transform duration-300 group-hover:-translate-y-1 motion-reduce:transition-none" />
+                </div>
+              </a>
+              <div class="mt-5 flex flex-wrap items-center justify-between gap-x-4">
+                <h3 class="text-2xl sm:text-3xl">{product.name}</h3>
+                <Status>{t.status.live}</Status>
+              </div>
+              <p class="mt-2 text-lg leading-relaxed">{product.summary[lang]}</p>
+              <p class="mt-2 text-sm text-navy/75">{product.stack}</p>
+              <a href={product.url} {...external} class="mt-2 inline-block py-2 font-semibold underline decoration-peach decoration-2 underline-offset-4 hover:decoration-4">{product.url.replace('https://', '')}</a>
+            </article>
+          ))}
+        </div>
+
+        <article class="mt-16 grid items-center gap-10 rounded-2xl bg-[#DCEFE9] p-6 sm:p-12 lg:grid-cols-2">
+          <div>
+            <Status live={false}>{t.status.offline}</Status>
+            <h3 class="mt-3 text-3xl sm:text-4xl">{t.sockets.title}</h3>
+            <p class="mt-3 text-lg leading-relaxed">{t.sockets.text}</p>
+            <p class="mt-3 leading-relaxed">{t.sockets.note}</p>
+            <p class="mt-3 text-sm text-navy/75">Node.js, Redis, Next.js, AWS</p>
+            <div class="mt-6 flex flex-wrap gap-3">
+              <a href="https://github.com/socketsguru/mirna-sockets" {...external} class="button bg-navy text-white hover:bg-[#12112e]">{t.sockets.server}</a>
+              <a href="https://github.com/socketsguru/mirna-fe" {...external} class="button border-2 border-navy hover:bg-navy hover:text-white">{t.sockets.client}</a>
+            </div>
+          </div>
+          <SocketEditor action={t.sockets.action} />
+        </article>
+
+        <article class="mt-8 grid items-center gap-10 rounded-2xl bg-navy p-6 text-white sm:p-12 lg:grid-cols-2">
+          <div>
+            <Status live={false}>{t.status.building}</Status>
+            <h3 class="mt-3 text-3xl sm:text-4xl">{t.building.title}</h3>
+            <p class="mt-3 text-lg leading-relaxed">{t.building.text}</p>
+            <p class="mt-3 text-sm text-white/75">Go, Rust, gRPC. {t.building.note}</p>
+            <a href="https://github.com/socketsguru/forbidden-memories-duel-online" {...external} class="button mt-6 border-2 border-white hover:bg-white hover:text-navy">{t.building.link}</a>
+          </div>
+          <DuelBoard />
+        </article>
+      </div>
+    </section>
+
+    <section id="servicios" class="wrap py-16 sm:py-24">
+      <h2 class="max-w-[16ch] text-4xl sm:text-5xl">{t.services.title}</h2>
+      <ul class="mt-10 border-t-2 border-navy sm:mt-14">
+        {capabilities.map((item) => (
+          <li class="grid gap-x-8 gap-y-2 border-b border-silver py-6 md:grid-cols-[minmax(0,4fr)_minmax(0,5fr)_minmax(0,3fr)] md:items-baseline">
+            <h3 class="text-xl sm:text-2xl">{item.name[lang]}</h3>
+            <p class="leading-relaxed">{item.detail[lang]}</p>
+            <p class="font-semibold"><span class="font-normal text-navy/75">{t.services.proof}</span> {item.proof.join(', ')}</p>
+          </li>
+        ))}
+      </ul>
+
+      <h2 class="mt-20 text-4xl sm:mt-28 sm:text-5xl">{t.how.title}</h2>
+      <div class="mt-10 grid gap-10 md:grid-cols-3">
+        {t.how.items.map((item) => (
+          <div>
+            <h3 class="text-2xl">{item.name}</h3>
+            <p class="mt-3 text-lg leading-relaxed">{item.text}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section id="contacto" class="bg-navy py-20 text-white sm:py-28">
+      <div class="wrap">
+        <h2 class="max-w-[14ch] text-[2.6rem] leading-[1.03] sm:text-7xl">{t.contact.title}</h2>
+        <p class="mt-6 max-w-[34rem] text-lg leading-relaxed font-medium sm:text-xl">{t.contact.text}</p>
+        <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <a href={mailto} class="button bg-white text-navy hover:bg-silver">{t.contact.cta}</a>
+          <a href={mailto} class="py-3 text-lg font-semibold underline decoration-peach decoration-2 underline-offset-4">{email}</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-navy py-12 text-white">
+    <div class="wrap flex flex-wrap items-center justify-between gap-x-10 gap-y-6 [&>*:last-child]:border-t [&>*:last-child]:border-white/20 [&>*:last-child]:pt-6">
+      <img src={logoWhite} alt="Durazno" width="154" height="30" class="h-8 w-auto" loading="lazy" />
+      <ul class="-mx-3 flex flex-wrap">
+        {social.map((item) => <li><a href={item.url} {...external} class="block px-3 py-3 hover:underline">{item.name}</a></li>)}
+      </ul>
+      <p class="w-full text-sm text-white/75">© {new Date().getFullYear()} Durazno. {t.rights}</p>
+    </div>
+  </footer>
+</Layout>
