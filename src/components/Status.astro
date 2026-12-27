@@ -1,19 +1,45 @@
 ---
 interface Props {
+  state?: 'live' | 'private' | 'building' | 'offline';
   live?: boolean;
 }
 
-const { live = true } = Astro.props;
+const { state, live = true } = Astro.props;
+const resolvedState = state ?? (live ? 'live' : 'offline');
 ---
 
-<p class="flex items-center gap-2 text-sm font-medium">
-  {live ? (
-    <span class="relative inline-flex size-2.5 items-center justify-center" aria-hidden="true">
-      <span class="status-pulse absolute inline-flex size-full rounded-full bg-lime opacity-75"></span>
-      <span class="relative inline-flex size-2.5 rounded-full bg-lime"></span>
+<span
+  class:list={[
+    'inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold tracking-wide',
+    resolvedState === 'live' && 'bg-[#E9F9DB] text-[#1F4A05]',
+    resolvedState === 'private' && 'bg-[#E6ECFF] text-navy',
+    resolvedState === 'offline' && 'bg-navy/[0.09] text-navy',
+    resolvedState === 'building' && 'border border-white/25 bg-white/10 text-white',
+  ]}
+>
+  {resolvedState === 'live' && (
+    <span class="relative inline-flex size-2 items-center justify-center" aria-hidden="true">
+      <span class="status-pulse absolute inline-flex size-full rounded-full bg-[#4CA80B] opacity-75"></span>
+      <span class="relative inline-flex size-2 rounded-full bg-[#4CA80B]"></span>
     </span>
-  ) : (
-    <span class="size-2.5 rounded-full border-2 border-current" aria-hidden="true"></span>
   )}
-  <slot />
-</p>
+  {resolvedState === 'private' && (
+    <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0">
+      <rect x="3" y="7" width="10" height="7" rx="1.5" />
+      <path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" />
+    </svg>
+  )}
+  {resolvedState === 'offline' && (
+    <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0">
+      <rect x="1.8" y="2.5" width="12.4" height="3" rx="0.8" />
+      <path d="M2.8 5.5v7.2a1 1 0 0 0 1 1h8.4a1 1 0 0 0 1-1V5.5" />
+      <path d="M6.2 8.7h3.6" />
+    </svg>
+  )}
+  {resolvedState === 'building' && (
+    <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="#7DD934" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0">
+      <path d="M5.5 5 2.5 8l3 3M10.5 5l3 3-3 3" />
+    </svg>
+  )}
+  <span><slot /></span>
+</span>

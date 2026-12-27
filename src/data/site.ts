@@ -13,35 +13,56 @@ export type TechKey =
   | 'go'
   | 'svelte'
   | 'nextjs'
+  | 'typescript'
   | 'postgresql'
   | 'astro'
+  | 'tailwind'
   | 'aws'
   | 'gcp'
+  | 'docker'
+  | 'kubernetes'
   | 'terraform'
-  | 'claude'
-  | 'gemini'
+  | 'cloudflare'
+  | 'github-actions'
+  | 'claude-code'
+  | 'codex'
+  | 'agy'
+  | 'mcp'
   | 'python'
+  | 'rag'
+  | 'playwright'
+  | 'websockets'
   | 'nodejs'
   | 'redis'
-  | 'websockets'
+  | 'valkey'
   | 'grpc'
+  | 'webrtc'
   | 'rust'
   | 'aes'
-  | 'h264'
+  | 'owasp'
+  | 'burp'
+  | 'zerotrust'
+  | 'oauth'
+  | 'ffmpeg'
+  | 'wasm'
+  | 'webgl'
   | 'latex'
-  | 'pdf';
+  | 'sharp'
+  | 'hls';
 
 export type ProposalIcon = 'mvp' | 'ai' | 'cloud' | 'audit';
 
 export const email = 'hola@durazno.org';
 
-export const social: { key: SocialKey; name: string; url: string }[] = [
-  { key: 'linkedin', name: 'LinkedIn', url: 'https://www.linkedin.com/company/betelsecurity/' },
-  { key: 'instagram', name: 'Instagram', url: 'https://www.instagram.com/socketsguru/' },
-  { key: 'facebook', name: 'Facebook', url: 'https://www.facebook.com/socketsguru/' },
-  { key: 'x', name: 'X', url: 'https://x.com/socketsguru' },
-  { key: 'youtube', name: 'YouTube', url: 'https://www.youtube.com/@SocketsGuru' },
-  { key: 'github', name: 'GitHub', url: 'https://github.com/socketsguru' },
+export const archivedReposUrl = 'https://github.com/socketsguru?tab=repositories&type=archived';
+
+export const social: { key: SocialKey; name: string; url: string; color: string }[] = [
+  { key: 'linkedin', name: 'LinkedIn', url: 'https://www.linkedin.com/company/betelsecurity/', color: '#0A66C2' },
+  { key: 'instagram', name: 'Instagram', url: 'https://www.instagram.com/socketsguru/', color: '#E4405F' },
+  { key: 'facebook', name: 'Facebook', url: 'https://www.facebook.com/socketsguru/', color: '#1877F2' },
+  { key: 'x', name: 'X', url: 'https://x.com/socketsguru', color: '#FFFFFF' },
+  { key: 'youtube', name: 'YouTube', url: 'https://www.youtube.com/@SocketsGuru', color: '#FF0000' },
+  { key: 'github', name: 'GitHub', url: 'https://github.com/socketsguru', color: '#F0F6FC' },
 ];
 
 interface Product {
@@ -67,7 +88,7 @@ export const products: Product[] = [
       es: 'Cifra un archivo, lo parte en tres piezas y esconde cada una dentro de un video que se sigue viendo normal.',
       en: 'Encrypts a file, splits it into three pieces and hides each one inside a video that still plays normally.',
     },
-    stack: ['rust', 'aes', 'h264'],
+    stack: ['rust', 'aes', 'ffmpeg'],
   },
   {
     id: 'mirna',
@@ -103,7 +124,7 @@ export const products: Product[] = [
       es: 'Convierte un perfil profesional en un currículum a la medida de cada vacante. Es de código abierto.',
       en: 'Turns one career profile into a resume tailored to each job posting. It is open source.',
     },
-    stack: ['python', 'latex', 'claude', 'gemini'],
+    stack: ['python', 'latex', 'claude-code', 'agy'],
   },
 ];
 
@@ -114,7 +135,7 @@ export const capabilities: {
 }[] = [
   {
     name: { es: 'Plataformas web a la medida', en: 'Custom web platforms' },
-    techs: ['go', 'svelte', 'nextjs', 'postgresql', 'astro'],
+    techs: ['go', 'svelte', 'nextjs', 'typescript', 'astro', 'postgresql', 'tailwind'],
     proof: [
       { name: 'Rexo', href: '#rexo' },
       { name: 'GoS', href: '#gos' },
@@ -123,7 +144,7 @@ export const capabilities: {
   },
   {
     name: { es: 'Cloud', en: 'Cloud' },
-    techs: ['aws', 'gcp', 'terraform'],
+    techs: ['aws', 'gcp', 'docker', 'kubernetes', 'terraform', 'cloudflare', 'github-actions'],
     proof: [
       { name: 'GoS', href: '#gos' },
       { name: 'Rexo', href: '#rexo' },
@@ -132,12 +153,12 @@ export const capabilities: {
   },
   {
     name: { es: 'IA aplicada', en: 'Applied AI' },
-    techs: ['claude', 'gemini', 'python'],
+    techs: ['claude-code', 'codex', 'agy', 'mcp', 'python', 'rag', 'playwright'],
     proof: [{ name: 'Cvelio', href: '#cvelio' }],
   },
   {
     name: { es: 'Tiempo real', en: 'Real time' },
-    techs: ['websockets', 'nodejs', 'redis', 'go', 'grpc'],
+    techs: ['websockets', 'go', 'nodejs', 'redis', 'valkey', 'grpc', 'webrtc'],
     proof: [
       { name: 'Mirna', href: '#mirna' },
       { name: 'Mirna Sockets', href: '#mirna-sockets' },
@@ -146,15 +167,16 @@ export const capabilities: {
   },
   {
     name: { es: 'Seguridad y privacidad', en: 'Security & privacy' },
-    techs: ['rust', 'aes', 'python'],
+    techs: ['rust', 'aes', 'owasp', 'burp', 'zerotrust', 'oauth', 'cloudflare'],
     proof: [
       { name: 'Stegi', href: '#stegi' },
       { name: 'Cvelio', href: '#cvelio' },
+      { name: 'GoS', href: '#gos' },
     ],
   },
   {
     name: { es: 'Multimedia', en: 'Multimedia' },
-    techs: ['rust', 'h264', 'latex', 'pdf'],
+    techs: ['ffmpeg', 'wasm', 'rust', 'webgl', 'latex', 'sharp', 'hls'],
     proof: [
       { name: 'GoS', href: '#gos' },
       { name: 'Stegi', href: '#stegi' },
@@ -190,7 +212,6 @@ export const copy = {
       gos: {
         summary: 'Sistema para levantar información y fotos de cajeros automáticos en campo y entregarlas como reportes.',
         points: ['Captura desde el celular, en el sitio', 'Revisión y control por permisos', 'Reportes PDF que se generan solos'],
-        steps: ['Foto en campo', 'Revisión', 'Reporte PDF'],
         stack: ['nextjs', 'nodejs', 'go', 'terraform', 'aws'] as TechKey[],
       },
     },
@@ -198,13 +219,12 @@ export const copy = {
     sockets: {
       title: 'Mirna Sockets',
       text: 'Plataforma para publicar servidores de WebSockets desde el navegador. Escribías tu código, lo publicabas con un botón y recibías una dirección lista para conectarte, con la consola en vivo.',
-      note: 'Llegó a tener muchas visitas al mes. Hoy está apagada, pero su código sigue abierto.',
+      note: 'Llegó a tener muchas visitas al mes. Hoy está archivada, pero su código sigue abierto.',
       action: 'Publicar',
       deploying: 'Publicando…',
       deployed: 'En línea',
-      consoleLine: '> 3 clientes conectados en vivo',
-      server: 'Código del servidor',
-      client: 'Código de la interfaz',
+      consoleLine: '> 3 devs online: [{"name":"ana","state":"🚀"},{"name":"luis","state":"😎"},{"name":"mia","state":"🥳"}]',
+      archivedRepos: 'Ver repositorios archivados',
       stack: ['nodejs', 'redis', 'nextjs', 'aws'] as TechKey[],
     },
     building: {
@@ -225,22 +245,24 @@ export const copy = {
     },
     how: {
       title: 'Cómo trabajamos',
-      subtitle: 'Del problema a producción, sin intermediarios.',
-      loop: 'Iteración continua',
+      subtitle: 'Ingeniería rápida, código seguro e integraciones listas para producción.',
+      metrics: [
+        { value: '3 meses', label: 'Rexo en producción (marketplace + 3 portales)' },
+        { value: '1 mes', label: 'GoS en campo (app móvil + panel + reportes)' },
+        { value: '100%', label: 'Pentesting propio antes de cada lanzamiento' },
+      ],
       items: [
-        { step: '01', name: 'Arquitectura clara', text: 'Definimos alcance, stack y costos reales desde el primer día.' },
-        { step: '02', name: 'Avances en vivo', text: 'Cada entrega corre en una URL real para probarla con tus casos.' },
-        { step: '03', name: 'Hecho para durar', text: 'Infraestructura como código, pruebas automáticas y observabilidad.' },
-        { step: '04', name: 'Operación continua', text: 'El mismo equipo que diseña y programa tu sistema lo mantiene en línea.' },
+        { step: '01', name: 'Velocidad con arquitectura', text: 'Llevamos sistemas complejos a producción en semanas — como Rexo en 3 meses y GoS en 1 mes.' },
+        { step: '02', name: 'Integraciones reales', text: 'Conectamos pagos, facturación electrónica, logística, ERPs y APIs externas sin fricción.' },
+        { step: '03', name: 'Código seguro y pentesting', text: 'Diseñamos con seguridad desde el inicio y hacemos pentesting propio a cada sitio que construimos.' },
+        { step: '04', name: 'Avances en vivo y operación', text: 'Pruebas versiones reales cada semana; el mismo equipo despliega, monitorea y escala tu sistema.' },
       ],
     },
     contact: {
-      badge: 'Respuesta en < 24 h',
+      badge: 'Respuesta inmediata · < 1 hora',
       title: '¿Qué necesitas construir?',
       text: 'Escríbenos qué problema quieres resolver y te decimos cómo lo haríamos.',
       cta: 'Escribir un correo',
-      copyEmail: 'Copiar correo',
-      copied: '¡Copiado!',
       selectedHint: 'Asunto listo:',
       subject: 'Quiero hablar de un proyecto',
       defaultBody: 'Hola equipo de Durazno,\n\nQuiero contarles sobre un proyecto:\n',
@@ -250,37 +272,37 @@ export const copy = {
           id: 'mvp',
           icon: 'mvp' as ProposalIcon,
           title: 'Producto / MVP desde cero',
-          text: 'Plataforma web, marketplace o SaaS listo para producción.',
+          text: 'Plataformas web, marketplaces o SaaS con pagos, facturación y logística listos en semanas.',
           subject: 'Producto / MVP desde cero',
-          body: 'Buscamos construir una plataforma web, marketplace o SaaS desde cero.',
+          body: 'Buscamos construir una plataforma web, marketplace o SaaS desde cero con integraciones listas.',
         },
         {
           id: 'ai',
           icon: 'ai' as ProposalIcon,
           title: 'IA aplicada a tu flujo',
-          text: 'Automatización con LLMs, agentes y resultados medibles.',
+          text: 'Automatización con LLMs, orquestación agéntica y flujos con herramientas (MCP) en producción.',
           subject: 'IA aplicada a nuestro flujo',
-          body: 'Queremos integrar modelos de lenguaje o automatización con IA en nuestro proceso.',
+          body: 'Queremos integrar automatización con LLMs, orquestación agéntica y MCP en nuestro flujo.',
         },
         {
           id: 'cloud',
           icon: 'cloud' as ProposalIcon,
           title: 'Cloud & Escalamiento',
-          text: 'AWS o Google Cloud, Terraform, alertas y control de costos.',
+          text: 'AWS y GCP con DevSecOps, alertas automatizadas multicanal y optimización de costos.',
           subject: 'Cloud y escalamiento',
-          body: 'Necesitamos arquitectura, migración o control de costos en AWS / Google Cloud.',
+          body: 'Necesitamos arquitectura AWS/GCP con DevSecOps, alertas automatizadas y optimización de costos.',
         },
         {
           id: 'audit',
           icon: 'audit' as ProposalIcon,
-          title: 'Auditoría o rescate técnico',
-          text: 'Rendimiento, seguridad, tiempo real o deuda técnica.',
-          subject: 'Auditoría o rescate técnico',
-          body: 'Queremos revisar rendimiento, seguridad, tiempo real o deuda técnica de un sistema actual.',
+          title: 'Seguridad, Pentest & Auditoría',
+          text: 'Pentesting web y APIs, simulaciones automatizadas de phishing y hardening de infraestructura.',
+          subject: 'Seguridad, Pentest y Auditoría',
+          body: 'Queremos pentesting web/API, simulaciones de phishing automatizadas o hardening de seguridad.',
         },
       ],
     },
-    status: { live: 'En línea', private: 'En producción, acceso privado', building: 'En desarrollo', offline: 'Fuera de línea, código abierto' },
+    status: { live: 'En línea', private: 'En producción, acceso privado', building: 'En desarrollo', offline: 'Archivado, código abierto' },
     visit: 'Visitar',
     screenshot: 'Pantalla de inicio de',
     rights: 'Todos los derechos reservados.',
@@ -311,7 +333,6 @@ export const copy = {
       gos: {
         summary: 'A system for collecting ATM data and photos in the field and delivering them as reports.',
         points: ['On-site capture from a phone', 'Review and permission-based access', 'PDF reports that generate themselves'],
-        steps: ['Field photo', 'Review', 'PDF report'],
         stack: ['nextjs', 'nodejs', 'go', 'terraform', 'aws'] as TechKey[],
       },
     },
@@ -319,13 +340,12 @@ export const copy = {
     sockets: {
       title: 'Mirna Sockets',
       text: 'A platform for publishing WebSocket servers from the browser. You wrote your code, deployed it with one button and got an address ready to connect to, with a live console.',
-      note: 'It drew many visits every month. It is offline today, but its code is still open.',
+      note: 'It drew many visits every month. It is archived today, but its code is still open.',
       action: 'Deploy',
       deploying: 'Deploying…',
       deployed: 'Live',
-      consoleLine: '> 3 clients connected live',
-      server: 'Server code',
-      client: 'Interface code',
+      consoleLine: '> 3 devs online: [{"name":"ana","state":"🚀"},{"name":"luis","state":"😎"},{"name":"mia","state":"🥳"}]',
+      archivedRepos: 'View archived repos',
       stack: ['nodejs', 'redis', 'nextjs', 'aws'] as TechKey[],
     },
     building: {
@@ -346,22 +366,24 @@ export const copy = {
     },
     how: {
       title: 'How we work',
-      subtitle: 'From problem to production, with zero handoffs.',
-      loop: 'Continuous iteration',
+      subtitle: 'Fast engineering, secure code and production-ready integrations.',
+      metrics: [
+        { value: '3 months', label: 'Rexo in production (marketplace + 3 portals)' },
+        { value: '1 month', label: 'GoS in the field (mobile app + dashboard + reports)' },
+        { value: '100%', label: 'In-house pentesting before every launch' },
+      ],
       items: [
-        { step: '01', name: 'Clear architecture', text: 'We define scope, stack and real costs from day one.' },
-        { step: '02', name: 'Live builds', text: 'Every milestone runs on a real URL so you test it with your own cases.' },
-        { step: '03', name: 'Built to last', text: 'Infrastructure as code, automated tests and observability.' },
-        { step: '04', name: 'Continuous operation', text: 'The same team that designs and codes your system keeps it running.' },
+        { step: '01', name: 'Speed with architecture', text: 'We ship complex systems to production in weeks — like Rexo in 3 months and GoS in 1 month.' },
+        { step: '02', name: 'Real-world integrations', text: 'We wire up payments, electronic invoicing, logistics, ERPs and external APIs seamlessly.' },
+        { step: '03', name: 'Secure code & pentesting', text: 'Security by design: we audit and run in-house pentesting on every platform we build.' },
+        { step: '04', name: 'Live builds & continuous ops', text: 'You test live versions every week; the same team ships, monitors and scales your system.' },
       ],
     },
     contact: {
-      badge: 'Reply within 24 h',
+      badge: 'Fast reply · < 1 hour',
       title: 'What do you need to build?',
       text: 'Tell us the problem you want to solve and we will tell you how we would do it.',
       cta: 'Send an email',
-      copyEmail: 'Copy email',
-      copied: 'Copied!',
       selectedHint: 'Ready subject:',
       subject: 'I want to talk about a project',
       defaultBody: 'Hi Durazno team,\n\nI want to tell you about a project:\n',
@@ -371,37 +393,37 @@ export const copy = {
           id: 'mvp',
           icon: 'mvp' as ProposalIcon,
           title: 'Product / MVP from scratch',
-          text: 'Web platform, marketplace or SaaS ready for production.',
+          text: 'Web platforms, marketplaces or SaaS with payments, billing & logistics shipped in weeks.',
           subject: 'Product / MVP from scratch',
-          body: 'We are looking to build a web platform, marketplace or SaaS from scratch.',
+          body: 'We are looking to build a web platform, marketplace or SaaS from scratch with real-world integrations.',
         },
         {
           id: 'ai',
           icon: 'ai' as ProposalIcon,
           title: 'Applied AI for your workflow',
-          text: 'LLM automation, agents and measurable results.',
+          text: 'Production LLM automation, agentic orchestration and tool-use workflows (MCP).',
           subject: 'Applied AI for our workflow',
-          body: 'We want to integrate language models or AI automation into our process.',
+          body: 'We want to integrate production LLM automation, agentic orchestration and MCP into our workflow.',
         },
         {
           id: 'cloud',
           icon: 'cloud' as ProposalIcon,
           title: 'Cloud & Scaling',
-          text: 'AWS or Google Cloud, Terraform, alerts and cost control.',
+          text: 'AWS & GCP with DevSecOps, automated multi-channel alerts and cost optimization.',
           subject: 'Cloud & Scaling',
-          body: 'We need architecture, migration or cost control on AWS / Google Cloud.',
+          body: 'We need AWS/GCP architecture with DevSecOps, automated multi-channel alerts and cost optimization.',
         },
         {
           id: 'audit',
           icon: 'audit' as ProposalIcon,
-          title: 'Technical audit or rescue',
-          text: 'Performance, security, real-time systems or tech debt.',
-          subject: 'Technical audit or rescue',
-          body: 'We want to review performance, security, real-time systems or tech debt in an existing product.',
+          title: 'Security, Pentest & Audit',
+          text: 'Web & API pentesting, automated phishing simulations and infrastructure hardening.',
+          subject: 'Security, Pentest & Audit',
+          body: 'We want web/API pentesting, automated phishing simulations or infrastructure hardening.',
         },
       ],
     },
-    status: { live: 'Live', private: 'In production, private access', building: 'In development', offline: 'Offline, open source' },
+    status: { live: 'Live', private: 'In production, private access', building: 'In development', offline: 'Archived, open source' },
     visit: 'Visit',
     screenshot: 'Home screen of',
     rights: 'All rights reserved.',

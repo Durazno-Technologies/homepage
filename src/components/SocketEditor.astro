@@ -7,40 +7,87 @@ interface Props {
 }
 
 const { action, deploying, deployed, consoleLine } = Astro.props;
-// Fragmento del ejemplo público de mirna-fe (broadcastServerSample.txt).
-const code = `wss.on('connection', (ws) => {
-  ws.on('message', (message) => {
-    wss.clients.forEach((client) => {
-      client.send(message)
-    })
-  })
-})`;
 ---
 
 <div
-  class="overflow-hidden rounded-2xl bg-white shadow-[0_18px_40px_-18px_rgb(32_30_71/0.45)]"
+  class="overflow-hidden rounded-2xl border border-navy/15 bg-[#13112B] text-[#E6E4F5] shadow-[0_20px_44px_-18px_rgb(32_30_71/0.6)]"
   data-socket-demo
   data-action={action}
   data-deploying={deploying}
   data-deployed={deployed}
   data-console={consoleLine}
 >
-  <div class="flex items-center gap-1.5 border-b border-silver/70 bg-mist/60 px-4 py-2.5" aria-hidden="true">
-    <span class="size-2.5 rounded-full bg-[#FF5F56]"></span>
-    <span class="size-2.5 rounded-full bg-[#FFBD2E]"></span>
-    <span class="size-2.5 rounded-full bg-[#27C93F]"></span>
-    <span class="ml-2 font-mono text-xs text-navy/55">server.js</span>
+  <div class="flex items-center justify-between border-b border-white/10 bg-[#0D0B20] px-4 py-2.5" aria-hidden="true">
+    <div class="flex items-center gap-1.5">
+      <span class="size-2.5 rounded-full bg-[#FF5F56]"></span>
+      <span class="size-2.5 rounded-full bg-[#FFBD2E]"></span>
+      <span class="size-2.5 rounded-full bg-[#27C93F]"></span>
+      <span class="ml-2.5 font-mono text-xs text-white/60">server.js</span>
+    </div>
+    <span class="rounded bg-white/[0.07] px-2 py-0.5 font-mono text-[10px] text-[#7DD3FC]">WebSocket · ESM</span>
   </div>
-  <pre class="overflow-x-auto p-5 font-mono text-[13px] leading-relaxed text-navy sm:p-7 sm:text-[15px]"><code>{code}</code><span class="terminal-cursor ml-0.5 inline-block h-[1em] w-[0.5ch] translate-y-[0.15em] bg-peach" aria-hidden="true"></span></pre>
-  <div class="flex flex-wrap items-center gap-3 border-t border-silver px-5 py-4 sm:px-7">
+
+  <div class="overflow-x-auto px-4 py-4 font-mono text-[12px] leading-[1.65] sm:px-5 sm:py-5 sm:text-[13px]">
+    <div class="grid grid-cols-[1.5rem_1fr] gap-x-3">
+      <span class="select-none text-right text-white/25" aria-hidden="true">1</span>
+      <span><span class="italic text-[#8E8BB8]">// Live presence room — broadcast online devs</span></span>
+
+      <span class="select-none text-right text-white/25" aria-hidden="true">2</span>
+      <span><span class="text-[#FF7B54]">const</span> <span class="text-[#C4B5FD]">online</span> = <span class="text-[#FF7B54]">new</span> <span class="text-[#FDE047]">Map</span>()</span>
+
+      <span class="select-none text-right text-white/25" aria-hidden="true">3</span>
+      <span>&nbsp;</span>
+
+      <span class="select-none text-right text-white/25" aria-hidden="true">4</span>
+      <span><span class="text-[#C4B5FD]">wss</span>.<span class="text-[#7DD3FC]">on</span>(<span class="text-[#A3E635]">'connection'</span>, (<span class="text-[#FDE047]">ws</span>) =&gt; {'{'}</span>
+
+      <span class="select-none text-right text-white/25" aria-hidden="true">5</span>
+      <span>&nbsp;&nbsp;<span class="text-[#C4B5FD]">ws</span>.<span class="text-[#7DD3FC]">on</span>(<span class="text-[#A3E635]">'message'</span>, (<span class="text-[#FDE047]">name</span>) =&gt; {'{'}</span>
+
+      <span class="select-none text-right text-white/25" aria-hidden="true">6</span>
+      <span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-[#C4B5FD]">online</span>.<span class="text-[#7DD3FC]">set</span>(ws, {'{'} name: <span class="text-[#FDE047]">String</span>(name), state: <span class="text-[#A3E635]">'🚀'</span> {'}'})</span>
+
+      <span class="select-none text-right text-white/25" aria-hidden="true">7</span>
+      <span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-[#FF7B54]">const</span> <span class="text-[#C4B5FD]">roster</span> = <span class="text-[#FDE047]">JSON</span>.<span class="text-[#7DD3FC]">stringify</span>([...<span class="text-[#C4B5FD]">online</span>.<span class="text-[#7DD3FC]">values</span>()])</span>
+
+      <span class="select-none text-right text-white/25" aria-hidden="true">8</span>
+      <span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-[#C4B5FD]">wss</span>.clients.<span class="text-[#7DD3FC]">forEach</span>((<span class="text-[#FDE047]">c</span>) =&gt; c.<span class="text-[#7DD3FC]">send</span>(roster))</span>
+
+      <span class="select-none text-right text-white/25" aria-hidden="true">9</span>
+      <span>&nbsp;&nbsp;{'}'})</span>
+
+      <span class="select-none text-right text-white/25" aria-hidden="true">10</span>
+      <span>&nbsp;</span>
+
+      <span class="select-none text-right text-white/25" aria-hidden="true">11</span>
+      <span>&nbsp;&nbsp;<span class="text-[#C4B5FD]">ws</span>.<span class="text-[#7DD3FC]">on</span>(<span class="text-[#A3E635]">'close'</span>, () =&gt; {'{'}</span>
+
+      <span class="select-none text-right text-white/25" aria-hidden="true">12</span>
+      <span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-[#C4B5FD]">online</span>.<span class="text-[#7DD3FC]">delete</span>(ws)</span>
+
+      <span class="select-none text-right text-white/25" aria-hidden="true">13</span>
+      <span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-[#FF7B54]">const</span> <span class="text-[#C4B5FD]">roster</span> = <span class="text-[#FDE047]">JSON</span>.<span class="text-[#7DD3FC]">stringify</span>([...<span class="text-[#C4B5FD]">online</span>.<span class="text-[#7DD3FC]">values</span>()])</span>
+
+      <span class="select-none text-right text-white/25" aria-hidden="true">14</span>
+      <span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-[#C4B5FD]">wss</span>.clients.<span class="text-[#7DD3FC]">forEach</span>((<span class="text-[#FDE047]">c</span>) =&gt; c.<span class="text-[#7DD3FC]">send</span>(roster))</span>
+
+      <span class="select-none text-right text-white/25" aria-hidden="true">15</span>
+      <span>&nbsp;&nbsp;{'}'})</span>
+
+      <span class="select-none text-right text-white/25" aria-hidden="true">16</span>
+      <span>{'}'})<span class="terminal-cursor ml-1 inline-block h-[1em] w-[0.55ch] translate-y-[0.15em] bg-peach" aria-hidden="true"></span></span>
+    </div>
+  </div>
+
+  <div class="flex flex-wrap items-center gap-3 border-t border-white/10 bg-[#0D0B20] px-4 py-3.5 sm:px-5">
     <button
       type="button"
       data-socket-deploy
-      class="cursor-pointer rounded-full bg-navy px-4 py-1.5 text-sm font-semibold text-white transition hover:bg-peach active:scale-95"
+      class="cursor-pointer rounded-full bg-peach px-4 py-1.5 text-sm font-semibold text-white transition hover:brightness-110 active:scale-95"
     >
       {action}
     </button>
-    <span data-socket-url class="font-mono text-[13px] text-navy/85 sm:text-[15px]">wss://…/usuario/proyecto</span>
+    <span data-socket-url class="font-mono text-[12px] text-white/75 sm:text-[13px]">wss://…/socketsguru/presence</span>
     <span class="relative ml-auto inline-flex size-2.5 items-center justify-center" aria-hidden="true">
       <span class="status-pulse absolute inline-flex size-full rounded-full bg-lime opacity-75"></span>
       <span class="relative inline-flex size-2.5 rounded-full bg-lime"></span>
@@ -49,7 +96,7 @@ const code = `wss.on('connection', (ws) => {
   <div
     data-socket-console
     aria-live="polite"
-    class="hidden border-t border-silver/70 bg-navy px-5 py-2.5 font-mono text-xs text-lime sm:px-7"
+    class="hidden border-t border-white/10 bg-[#090817] px-4 py-2.5 font-mono text-[11px] text-lime sm:px-5 sm:text-xs"
   ></div>
 </div>
 
@@ -64,26 +111,26 @@ const code = `wss.on('connection', (ws) => {
       const actionLabel = demo.getAttribute('data-action') || 'Deploy';
       const deployingLabel = demo.getAttribute('data-deploying') || 'Deploying…';
       const deployedLabel = demo.getAttribute('data-deployed') || 'Live';
-      const consoleText = demo.getAttribute('data-console') || '> 3 clients connected';
+      const consoleText = demo.getAttribute('data-console') || '> 3 devs online';
 
       let busy = false;
       btn.addEventListener('click', () => {
         if (busy) return;
         busy = true;
         btn.textContent = deployingLabel;
-        btn.classList.add('bg-peach');
-        btn.classList.remove('bg-navy', 'bg-[#2F6A08]');
+        btn.classList.remove('bg-[#2F6A08]', 'bg-lime', 'text-navy');
+        btn.classList.add('bg-peach', 'text-white');
         urlEl.textContent = 'building container…';
 
         setTimeout(() => {
           btn.textContent = `${deployedLabel} · ${actionLabel}`;
-          btn.classList.remove('bg-peach');
-          btn.classList.add('bg-[#2F6A08]');
-          urlEl.textContent = 'wss://mirna.durazno.org/live/room-42 · 14ms';
+          btn.classList.remove('bg-peach', 'text-white');
+          btn.classList.add('bg-lime', 'text-navy');
+          urlEl.textContent = 'wss://mirna.durazno.org/live/presence · 14ms';
           consoleEl.textContent = consoleText;
           consoleEl.classList.remove('hidden');
           busy = false;
-        }, 600);
+        }, 550);
       });
     });
   })();

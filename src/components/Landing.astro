@@ -5,7 +5,7 @@ import Status from './Status.astro';
 import FlagSwitch from './FlagSwitch.astro';
 import TechBadge from './TechBadge.astro';
 import SocialIcon from './SocialIcon.astro';
-import GosFlow from './GosFlow.astro';
+import GosDashboard from './GosDashboard.astro';
 import SocketEditor from './SocketEditor.astro';
 import DuelBoard from './DuelBoard.astro';
 import ProcessDiagram from './ProcessDiagram.astro';
@@ -15,7 +15,9 @@ import logoWhite from '../assets/logos/logo-white-lime.svg?url';
 import rexo from '../assets/proyectos/rexo.webp';
 import stegi from '../assets/proyectos/stegi.webp';
 import mirna from '../assets/proyectos/mirna.webp';
-import { capabilities, copy, email, products, social, type Lang } from '../data/site';
+import anti from '../assets/proyectos/anti.webp';
+import cvelio from '../assets/proyectos/cvelio.webp';
+import { archivedReposUrl, capabilities, copy, email, products, social, type Lang } from '../data/site';
 
 interface Props {
   lang: Lang;
@@ -50,9 +52,9 @@ const external = { target: '_blank', rel: 'noopener' };
     </div>
   </header>
 
-  <!-- Hero -->
+  <!-- Hero with 5-project interactive showcase -->
   <div class="relative overflow-hidden bg-mist dot-grid" style="background-image: radial-gradient(circle at 78% 36%, rgb(255 75 31 / 0.08), transparent 44%), radial-gradient(circle at 20% 85%, rgb(125 217 52 / 0.08), transparent 40%), radial-gradient(rgb(32 30 71 / 0.075) 1px, transparent 1px); background-size: 100% 100%, 100% 100%, 24px 24px;">
-    <section class="wrap grid items-center gap-12 pt-8 pb-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:pt-14 lg:pb-24">
+    <section class="wrap grid items-center gap-10 pt-8 pb-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-12 lg:pt-14 lg:pb-24">
       <div>
         <h1 class="text-[2.6rem] leading-[1.03] sm:text-6xl lg:text-[4rem]">{t.hero.title}</h1>
         <p class="mt-6 max-w-[34rem] text-lg leading-relaxed font-medium text-navy/85 sm:text-xl">{t.hero.text}</p>
@@ -67,19 +69,60 @@ const external = { target: '_blank', rel: 'noopener' };
         </div>
       </div>
 
-      <div class="relative pb-[27%] lg:-mr-24 xl:-mr-32">
-        <div class="transition-transform duration-300 hover:-translate-y-1.5">
-          <Image src={rexo} alt={`${t.screenshot} Rexo`} widths={[640, 960, 1600]} sizes="(min-width: 1024px) 800px, 92vw" loading="eager" fetchpriority="high" class="window w-full" />
-        </div>
-        <div class="hero-float-a absolute bottom-0 left-[4%] w-[42%]">
-          <div class="hero-enter-a transition-transform duration-300 hover:-translate-y-1.5">
-            <Image src={stegi} alt={`${t.screenshot} Stegi`} widths={[400, 800]} sizes="(min-width: 1024px) 340px, 42vw" loading="eager" class="window w-full" />
+      <!-- Desktop 5-project layered interactive collage -->
+      <div class="relative hidden sm:block sm:pb-[34%] lg:-mr-16 xl:-mr-24">
+        <a href="#rexo" class="group relative z-10 block w-[86%] transition duration-300 hover:z-30 hover:-translate-y-2 hover:scale-[1.02]">
+          <Image src={rexo} alt={`${t.screenshot} Rexo`} widths={[640, 960, 1400]} sizes="(min-width: 1024px) 660px, 80vw" loading="eager" fetchpriority="high" class="window w-full" />
+          <span class="pointer-events-none absolute top-2.5 left-2.5 rounded-full bg-navy/85 px-2.5 py-0.5 text-[11px] font-bold text-white opacity-0 shadow transition-opacity duration-200 group-hover:opacity-100">Rexo</span>
+        </a>
+
+        <a href="#anti" class="hero-float-c group absolute top-[6%] right-0 z-20 w-[34%] transition duration-300 hover:z-40 hover:-translate-y-2 hover:scale-[1.04]">
+          <div class="hero-enter-b">
+            <Image src={anti} alt={`${t.screenshot} anti`} widths={[360, 720]} sizes="(min-width: 1024px) 260px, 32vw" loading="eager" class="window aspect-[16/11] w-full object-cover object-top" />
+            <span class="pointer-events-none absolute top-2 left-2 rounded-full bg-navy/85 px-2 py-0.5 text-[10px] font-bold text-white opacity-0 shadow transition-opacity duration-200 group-hover:opacity-100">anti</span>
           </div>
-        </div>
-        <div class="hero-float-b absolute right-[6%] bottom-[7%] w-[45%]">
-          <div class="hero-enter-b transition-transform duration-300 hover:-translate-y-1.5">
-            <Image src={mirna} alt={`${t.screenshot} Mirna`} widths={[400, 800]} sizes="(min-width: 1024px) 370px, 45vw" loading="eager" class="window w-full" />
+        </a>
+
+        <a href="#mirna" class="hero-float-b group absolute right-[6%] bottom-[3%] z-20 w-[44%] transition duration-300 hover:z-40 hover:-translate-y-2 hover:scale-[1.03]">
+          <div class="hero-enter-b">
+            <Image src={mirna} alt={`${t.screenshot} Mirna`} widths={[400, 800]} sizes="(min-width: 1024px) 340px, 40vw" loading="eager" class="window w-full" />
+            <span class="pointer-events-none absolute top-2 left-2 rounded-full bg-navy/85 px-2 py-0.5 text-[10px] font-bold text-white opacity-0 shadow transition-opacity duration-200 group-hover:opacity-100">Mirna</span>
           </div>
+        </a>
+
+        <a href="#stegi" class="hero-float-a group absolute bottom-0 left-[2%] z-20 w-[36%] transition duration-300 hover:z-40 hover:-translate-y-2 hover:scale-[1.04]">
+          <div class="hero-enter-a">
+            <Image src={stegi} alt={`${t.screenshot} Stegi`} widths={[400, 800]} sizes="(min-width: 1024px) 280px, 34vw" loading="eager" class="window w-full" />
+            <span class="pointer-events-none absolute top-2 left-2 rounded-full bg-navy/85 px-2 py-0.5 text-[10px] font-bold text-white opacity-0 shadow transition-opacity duration-200 group-hover:opacity-100">Stegi</span>
+          </div>
+        </a>
+
+        <a href="#cvelio" class="hero-float-c group absolute bottom-[22%] left-[31%] z-10 w-[26%] transition duration-300 hover:z-40 hover:-translate-y-2 hover:scale-[1.05]">
+          <div class="hero-enter-a">
+            <Image src={cvelio} alt={`${t.screenshot} Cvelio`} widths={[320, 640]} sizes="(min-width: 1024px) 200px, 24vw" loading="eager" class="window w-full" />
+            <span class="pointer-events-none absolute top-2 left-2 rounded-full bg-navy/85 px-2 py-0.5 text-[10px] font-bold text-white opacity-0 shadow transition-opacity duration-200 group-hover:opacity-100">Cvelio</span>
+          </div>
+        </a>
+      </div>
+
+      <!-- Mobile clean 5-project gallery (zero overlap) -->
+      <div class="grid gap-3 sm:hidden">
+        <a href="#rexo" class="block">
+          <Image src={rexo} alt={`${t.screenshot} Rexo`} widths={[640, 960]} sizes="92vw" loading="eager" fetchpriority="high" class="window w-full" />
+        </a>
+        <div class="grid grid-cols-2 gap-3">
+          <a href="#mirna" class="block overflow-hidden rounded-lg bg-[#E4DEFF] p-1.5 shadow-sm">
+            <Image src={mirna} alt={`${t.screenshot} Mirna`} widths={[400]} sizes="44vw" loading="eager" class="aspect-[16/10] w-full rounded object-cover object-top" />
+          </a>
+          <a href="#anti" class="block overflow-hidden rounded-lg bg-[#EAF3C6] p-1.5 shadow-sm">
+            <Image src={anti} alt={`${t.screenshot} anti`} widths={[400]} sizes="44vw" loading="eager" class="aspect-[16/10] w-full rounded object-cover object-top" />
+          </a>
+          <a href="#stegi" class="block overflow-hidden rounded-lg bg-[#FBE3D4] p-1.5 shadow-sm">
+            <Image src={stegi} alt={`${t.screenshot} Stegi`} widths={[400]} sizes="44vw" loading="eager" class="aspect-[16/10] w-full rounded object-cover object-top" />
+          </a>
+          <a href="#cvelio" class="block overflow-hidden rounded-lg bg-[#F0DFE1] p-1.5 shadow-sm">
+            <Image src={cvelio} alt={`${t.screenshot} Cvelio`} widths={[400]} sizes="44vw" loading="eager" class="aspect-[16/10] w-full rounded object-cover object-top" />
+          </a>
         </div>
       </div>
     </section>
@@ -95,7 +138,7 @@ const external = { target: '_blank', rel: 'noopener' };
           <Image src={rexo} alt={`${t.screenshot} Rexo`} widths={[640, 1280]} sizes="(min-width: 1024px) 640px, 88vw" class="window w-full transition-transform duration-300 group-hover:-translate-y-1.5" />
         </div>
         <div>
-          <Status>{t.status.live}</Status>
+          <Status state="live">{t.status.live}</Status>
           <h3 class="mt-3 text-3xl sm:text-4xl">Rexo</h3>
           <p class="mt-3 text-lg leading-relaxed text-navy/85">{t.clients.rexo.summary}</p>
           <ul class="mt-5 divide-y divide-silver border-y border-silver">
@@ -115,7 +158,7 @@ const external = { target: '_blank', rel: 'noopener' };
 
       <article id="gos" class="reveal mt-16 grid items-center gap-8 sm:mt-24 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">
         <div class="order-2 lg:order-1">
-          <Status>{t.status.private}</Status>
+          <Status state="private">{t.status.private}</Status>
           <h3 class="mt-3 text-3xl sm:text-4xl">GoS</h3>
           <p class="mt-3 text-lg leading-relaxed text-navy/85">{t.clients.gos.summary}</p>
           <ul class="mt-5 divide-y divide-silver border-y border-silver">
@@ -125,8 +168,8 @@ const external = { target: '_blank', rel: 'noopener' };
             {t.clients.gos.stack.map((tech) => <TechBadge tech={tech} compact />)}
           </div>
         </div>
-        <div class="order-1 rounded-2xl bg-[#DDE4FC] p-6 sm:p-10 lg:order-2">
-          <GosFlow steps={t.clients.gos.steps} />
+        <div class="order-1 rounded-2xl bg-[#DDE4FC] p-3 sm:p-6 lg:order-2">
+          <GosDashboard lang={lang} />
         </div>
       </article>
     </section>
@@ -142,13 +185,13 @@ const external = { target: '_blank', rel: 'noopener' };
           {products.map((product) => (
             <article id={product.id} class="reveal">
               <a href={product.url} {...external} class="group block" aria-label={`${t.visit} ${product.name}`}>
-                <div class="flex aspect-[16/10] items-center overflow-hidden rounded-2xl p-6 sm:p-9" style={`background:${product.ground}`}>
-                  <Image src={product.image} alt={`${t.screenshot} ${product.name}`} widths={[500, 1000]} sizes="(min-width: 768px) 520px, 84vw" class="window max-h-full w-full object-cover object-top transition-transform duration-300 group-hover:-translate-y-1.5 group-hover:scale-[1.015] motion-reduce:transition-none" />
+                <div class="flex aspect-[16/10] items-center overflow-hidden rounded-2xl p-5 sm:p-7" style={`background:${product.ground}`}>
+                  <Image src={product.image} alt={`${t.screenshot} ${product.name}`} widths={[500, 1000]} sizes="(min-width: 768px) 520px, 84vw" class="window h-full w-full object-cover object-top transition-transform duration-300 group-hover:-translate-y-1.5 group-hover:scale-[1.015] motion-reduce:transition-none" />
                 </div>
               </a>
-              <div class="mt-5 flex flex-wrap items-center justify-between gap-x-4">
+              <div class="mt-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
                 <h3 class="text-2xl sm:text-3xl">{product.name}</h3>
-                <Status>{t.status.live}</Status>
+                <Status state="live">{t.status.live}</Status>
               </div>
               <p class="mt-2 text-lg leading-relaxed text-navy/85">{product.summary[lang]}</p>
               <div class="mt-3 flex flex-wrap gap-1.5">
@@ -166,7 +209,7 @@ const external = { target: '_blank', rel: 'noopener' };
 
         <article id="mirna-sockets" class="reveal mt-16 grid items-center gap-10 rounded-3xl bg-[#DCEFE9] p-6 sm:p-12 lg:grid-cols-2">
           <div>
-            <Status live={false}>{t.status.offline}</Status>
+            <Status state="offline">{t.status.offline}</Status>
             <h3 class="mt-3 text-3xl sm:text-4xl">{t.sockets.title}</h3>
             <p class="mt-3 text-lg leading-relaxed text-navy/85">{t.sockets.text}</p>
             <p class="mt-3 leading-relaxed text-navy/80">{t.sockets.note}</p>
@@ -174,8 +217,13 @@ const external = { target: '_blank', rel: 'noopener' };
               {t.sockets.stack.map((tech) => <TechBadge tech={tech} compact />)}
             </div>
             <div class="mt-6 flex flex-wrap gap-3">
-              <a href="https://github.com/socketsguru/mirna-sockets" {...external} class="button bg-navy text-white hover:bg-peach">{t.sockets.server}</a>
-              <a href="https://github.com/socketsguru/mirna-fe" {...external} class="button border-2 border-navy bg-white/60 hover:bg-navy hover:text-white">{t.sockets.client}</a>
+              <a href={archivedReposUrl} {...external} class="group button bg-navy text-white hover:bg-peach">
+                <SocialIcon name="github" />
+                <span class="ml-2">{t.sockets.archivedRepos}</span>
+                <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ml-1.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true">
+                  <path d="M6 14 14 6M8 6h6v6" />
+                </svg>
+              </a>
             </div>
           </div>
           <SocketEditor
@@ -188,7 +236,7 @@ const external = { target: '_blank', rel: 'noopener' };
 
         <article id="forbidden-memories" class="reveal mt-8 grid items-center gap-10 rounded-3xl bg-navy p-6 text-white sm:p-12 lg:grid-cols-2">
           <div>
-            <Status live={false}>{t.status.building}</Status>
+            <Status state="building">{t.status.building}</Status>
             <h3 class="mt-3 text-3xl sm:text-4xl">{t.building.title}</h3>
             <p class="mt-3 text-lg leading-relaxed text-white/85">{t.building.text}</p>
             <div class="mt-4 flex flex-wrap gap-1.5">
@@ -251,12 +299,12 @@ const external = { target: '_blank', rel: 'noopener' };
       </div>
     </section>
 
-    <!-- Visual process diagram -->
+    <!-- Process & Security Proof Section -->
     <section class="wrap pb-16 sm:pb-24">
       <ProcessDiagram
         title={t.how.title}
         subtitle={t.how.subtitle}
-        loop={t.how.loop}
+        metrics={t.how.metrics}
         items={t.how.items}
       />
     </section>
@@ -268,8 +316,6 @@ const external = { target: '_blank', rel: 'noopener' };
       title={t.contact.title}
       text={t.contact.text}
       cta={t.contact.cta}
-      copyEmail={t.contact.copyEmail}
-      copied={t.contact.copied}
       selectedHint={t.contact.selectedHint}
       defaultSubject={t.contact.subject}
       defaultBody={t.contact.defaultBody}
@@ -282,16 +328,18 @@ const external = { target: '_blank', rel: 'noopener' };
     <div class="wrap flex flex-col gap-8">
       <div class="flex flex-wrap items-center justify-between gap-x-10 gap-y-6">
         <img src={logoWhite} alt="Durazno" width="154" height="30" class="h-8 w-auto" loading="lazy" />
-        <ul class="flex flex-wrap gap-2.5">
+        <ul class="flex flex-wrap items-center gap-2.5">
           {social.map((item) => (
             <li>
               <a
                 href={item.url}
                 {...external}
-                class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-2 text-sm font-medium text-white/90 transition duration-200 hover:-translate-y-0.5 hover:border-white/40 hover:bg-white/[0.12] hover:text-white"
+                aria-label={item.name}
+                title={item.name}
+                style={`--brand:${item.color}`}
+                class="social-btn inline-flex size-11 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-white/85 transition duration-200 hover:-translate-y-0.5"
               >
                 <SocialIcon name={item.key} />
-                <span>{item.name}</span>
               </a>
             </li>
           ))}

@@ -109,7 +109,12 @@
 
     @keyframes hero-parallax-b {
       from { transform: translateY(0); }
-      to { transform: translateY(-48px); }
+      to { transform: translateY(-44px); }
+    }
+
+    @keyframes hero-parallax-c {
+      from { transform: translateY(0); }
+      to { transform: translateY(-18px); }
     }
 
     .hero-float-a {
@@ -120,6 +125,12 @@
 
     .hero-float-b {
       animation: hero-parallax-b linear both;
+      animation-timeline: scroll(block root);
+      animation-range: 0px 650px;
+    }
+
+    .hero-float-c {
+      animation: hero-parallax-c linear both;
       animation-timeline: scroll(block root);
       animation-range: 0px 650px;
     }
@@ -235,6 +246,14 @@ html[data-reveal-init] .reveal {
 html[data-reveal-init] .reveal.is-visible {
   opacity: 1;
   transform: translateY(0);
+}
+
+/* Social icon buttons with original brand color on hover */
+.social-btn:hover,
+.social-btn:focus-visible {
+  color: var(--brand);
+  border-color: color-mix(in srgb, var(--brand) 65%, transparent);
+  background-color: color-mix(in srgb, var(--brand) 16%, transparent);
 }
 
 /* Nav link animated underline */
