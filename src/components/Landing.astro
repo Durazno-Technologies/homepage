@@ -40,6 +40,7 @@ const compizSlides = [
     image: rexo,
     tagline: t.clients.rexo.summary,
     dark: true,
+    bg: '#121212',
   },
   {
     id: 'gos',
@@ -48,6 +49,7 @@ const compizSlides = [
     image: gosPreview,
     tagline: t.clients.gos.summary,
     dark: false,
+    bg: '#F8FAFC',
   },
   {
     id: 'mirna',
@@ -57,6 +59,7 @@ const compizSlides = [
     image: mirna,
     tagline: products[1].summary[lang],
     dark: false,
+    bg: '#F5F2EB',
   },
   {
     id: 'anti',
@@ -66,6 +69,7 @@ const compizSlides = [
     image: anti,
     tagline: products[2].summary[lang],
     dark: true,
+    bg: '#0A0A0A',
   },
   {
     id: 'stegi',
@@ -75,6 +79,7 @@ const compizSlides = [
     image: stegi,
     tagline: products[0].summary[lang],
     dark: false,
+    bg: '#F9EEDB',
   },
 ];
 ---
@@ -144,13 +149,13 @@ const compizSlides = [
           </div>
 
           <div role="tabpanel" data-tab-panel="0">
-            <Image src={rexo} alt={`Rexo — ${t.clients.rexo.tabs[0]}`} widths={[640, 1280]} sizes="(min-width: 1024px) 640px, 88vw" class="window aspect-[16/10] w-full object-cover object-top" />
+            <Image src={rexo} alt={`Rexo — ${t.clients.rexo.tabs[0]}`} widths={[640, 1280]} sizes="(min-width: 1024px) 640px, 88vw" class="window w-full" />
           </div>
           <div role="tabpanel" data-tab-panel="1" hidden>
-            <Image src={rexoTaller} alt={`Rexo — ${t.clients.rexo.tabs[1]}`} widths={[640, 1280]} sizes="(min-width: 1024px) 640px, 88vw" class="window aspect-[16/10] w-full object-cover object-top" />
+            <Image src={rexoTaller} alt={`Rexo — ${t.clients.rexo.tabs[1]}`} widths={[640, 1280]} sizes="(min-width: 1024px) 640px, 88vw" class="window w-full" />
           </div>
           <div role="tabpanel" data-tab-panel="2" hidden>
-            <Image src={rexoAdmin} alt={`Rexo — ${t.clients.rexo.tabs[2]}`} widths={[640, 1280]} sizes="(min-width: 1024px) 640px, 88vw" class="window aspect-[16/10] w-full object-cover object-top" />
+            <Image src={rexoAdmin} alt={`Rexo — ${t.clients.rexo.tabs[2]}`} widths={[640, 1280]} sizes="(min-width: 1024px) 640px, 88vw" class="window w-full" />
           </div>
         </div>
 
@@ -243,8 +248,8 @@ const compizSlides = [
           {products.map((product) => (
             <article id={product.id} class="reveal">
               <a href={product.url} {...external} class="group block" aria-label={`${t.visit} ${product.name}`}>
-                <div class="flex aspect-[16/10] items-center overflow-hidden rounded-2xl p-5 sm:p-7" style={`background:${product.ground}`}>
-                  <Image src={product.image} alt={`${t.screenshot} ${product.name}`} widths={[500, 1000]} sizes="(min-width: 768px) 520px, 84vw" class="window h-full w-full object-cover object-top transition-transform duration-300 group-hover:-translate-y-1.5 group-hover:scale-[1.015] motion-reduce:transition-none" />
+                <div class="flex aspect-[16/10] items-center justify-center overflow-hidden rounded-2xl p-4 sm:p-6" style={`background:${product.ground}`}>
+                  <Image src={product.image} alt={`${t.screenshot} ${product.name}`} widths={[500, 1000]} sizes="(min-width: 768px) 520px, 84vw" class="window max-h-full w-auto max-w-full object-contain transition-transform duration-300 group-hover:-translate-y-1.5 group-hover:scale-[1.015] motion-reduce:transition-none" />
                 </div>
               </a>
               <div class="mt-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">

@@ -263,7 +263,7 @@ html[data-reveal-init] .reveal.is-visible {
 }
 
 .compiz-card[data-slot="0"] {
-  transform: translate3d(0, -40%, 100px) rotateY(0deg) scale(1);
+  transform: translate3d(0, -45%, 100px) rotateY(0deg) scale(1);
   z-index: 30;
   opacity: 1;
 }
@@ -274,13 +274,13 @@ html[data-reveal-init] .reveal.is-visible {
 }
 
 .compiz-card[data-slot="1"] {
-  transform: translate3d(38%, -50%, -45px) rotateY(-24deg) scale(0.75);
+  transform: translate3d(38%, -53%, -45px) rotateY(-24deg) scale(0.75);
   z-index: 20;
   opacity: 0.92;
 }
 
 .compiz-card[data-slot="4"] {
-  transform: translate3d(-38%, -50%, -45px) rotateY(24deg) scale(0.75);
+  transform: translate3d(-38%, -53%, -45px) rotateY(24deg) scale(0.75);
   z-index: 20;
   opacity: 0.92;
 }
@@ -299,10 +299,10 @@ html[data-reveal-init] .reveal.is-visible {
 
 @media (max-width: 639px) {
   .compiz-card[data-slot="1"] {
-    transform: translate3d(22%, -52%, -40px) rotateY(-20deg) scale(0.78);
+    transform: translate3d(22%, -53%, -40px) rotateY(-20deg) scale(0.78);
   }
   .compiz-card[data-slot="4"] {
-    transform: translate3d(-22%, -52%, -40px) rotateY(20deg) scale(0.78);
+    transform: translate3d(-22%, -53%, -40px) rotateY(20deg) scale(0.78);
   }
   .compiz-card[data-slot="2"] {
     transform: translate3d(14%, -68%, -130px) rotateY(-28deg) scale(0.6);

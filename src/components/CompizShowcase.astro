@@ -11,6 +11,7 @@ interface Slide {
   image: ImageMetadata;
   tagline: string;
   dark?: boolean;
+  bg: string;
 }
 
 interface Props {
@@ -30,7 +31,7 @@ const labels = lang === 'es'
       close: 'Cerrar',
       visit: 'Visitar sitio',
       seeCase: 'Ver detalles',
-      hint: 'Clic para enfocar · Doble clic o botón para ampliar',
+      hint: 'Clic para enfocar · Clic en la ventana activa para ampliar',
       choose: 'Elegir proyecto',
     }
   : {
@@ -67,7 +68,7 @@ const serializedSlides = slides.map((s) => ({
   data-slides={JSON.stringify(serializedSlides)}
 >
   <!-- 3D Compiz Ring Stage -->
-  <div class="compiz-stage relative mx-auto h-[290px] w-full sm:h-[380px] lg:h-[420px]">
+  <div class="compiz-stage relative mx-auto h-[300px] w-full sm:h-[395px] lg:h-[435px]">
     {slides.map((slide, idx) => (
       <button
         type="button"
@@ -102,7 +103,7 @@ const serializedSlides = slides.map((s) => ({
           </span>
         </div>
 
-        <div class="relative aspect-[16/10] w-full overflow-hidden">
+        <div class="relative aspect-[16/10] w-full overflow-hidden" style={`background:${slide.bg}`}>
           <Image
             src={slide.image}
             alt={slide.name}
@@ -110,7 +111,7 @@ const serializedSlides = slides.map((s) => ({
             sizes="(min-width: 1024px) 520px, 78vw"
             loading="eager"
             fetchpriority={idx === 0 ? 'high' : undefined}
-            class="h-full w-full object-cover object-top"
+            class="h-full w-full object-contain"
             data-compiz-img
           />
         </div>
@@ -119,7 +120,7 @@ const serializedSlides = slides.map((s) => ({
   </div>
 
   <!-- Clean Compiz Control Bar -->
-  <div class="relative z-40 mt-2 flex flex-wrap items-center justify-center gap-2 sm:mt-3">
+  <div class="relative z-40 mt-4 flex flex-wrap items-center justify-center gap-2 sm:mt-5">
     <button
       type="button"
       data-compiz-prev
@@ -367,6 +368,12 @@ const serializedSlides = slides.map((s) => ({
     dlgPrev?.addEventListener('click', () => go(active - 1));
     dlgNext?.addEventListener('click', () => go(active + 1));
     dlgSection?.addEventListener('click', () => dialog?.close());
+
+    root.addEventListener('keydown', (e) => {
+      if (dialog?.open) return;
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(active - 1); startTimer(); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); go(active + 1); startTimer(); }
+    });
 
     toggleBtn?.addEventListener('click', () => {
       manualPaused = !manualPaused;
