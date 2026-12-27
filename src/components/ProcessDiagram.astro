@@ -18,6 +18,15 @@ interface Props {
 }
 
 const { title, subtitle, metrics, items } = Astro.props;
+
+const integrations = [
+  { name: 'Openpay', color: '#00A8E8' },
+  { name: 'Stripe', color: '#635BFF' },
+  { name: 'BBVA', color: '#004481' },
+  { name: 'Facturama · SAT', color: '#00A859' },
+  { name: 'Uber Direct', color: '#111111' },
+  { name: 'Amazon SES', color: '#DD344C' },
+];
 ---
 
 <div class="reveal relative overflow-hidden rounded-3xl bg-mist p-6 dot-grid sm:p-10 lg:p-12">
@@ -102,6 +111,17 @@ const { title, subtitle, metrics, items } = Astro.props;
 
           <h3 class="mt-5 text-xl">{item.name}</h3>
           <p class="mt-2.5 text-[15px] leading-relaxed text-navy/80">{item.text}</p>
+
+          {idx === 1 && (
+            <div class="mt-4 flex flex-wrap gap-1.5 border-t border-silver/70 pt-3.5">
+              {integrations.map((brand) => (
+                <span class="inline-flex items-center gap-1 rounded-full border border-navy/10 bg-mist/80 px-2 py-0.5 text-[11px] font-bold text-navy">
+                  <span class="size-2 shrink-0 rounded-full" style={`background:${brand.color}`} aria-hidden="true"></span>
+                  {brand.name}
+                </span>
+              ))}
+            </div>
+          )}
         </li>
       ))}
     </ol>

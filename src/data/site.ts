@@ -15,40 +15,44 @@ export type TechKey =
   | 'nextjs'
   | 'typescript'
   | 'postgresql'
+  | 'sqlite'
   | 'astro'
   | 'tailwind'
   | 'aws'
+  | 'aws-lambda'
+  | 'aws-s3'
+  | 'cloudfront'
+  | 'aws-sqs'
+  | 'aws-waf'
   | 'gcp'
-  | 'docker'
-  | 'kubernetes'
+  | 'cloud-run'
+  | 'firestore'
   | 'terraform'
-  | 'cloudflare'
-  | 'github-actions'
+  | 'docker'
   | 'claude-code'
   | 'codex'
   | 'agy'
   | 'mcp'
+  | 'openrouter'
   | 'python'
-  | 'rag'
   | 'playwright'
   | 'websockets'
   | 'nodejs'
   | 'redis'
   | 'valkey'
   | 'grpc'
-  | 'webrtc'
+  | 'polling'
   | 'rust'
   | 'aes'
   | 'owasp'
   | 'burp'
-  | 'zerotrust'
-  | 'oauth'
+  | 'jwt'
+  | 'ssm'
   | 'ffmpeg'
-  | 'wasm'
-  | 'webgl'
+  | 'gotenberg'
+  | 'ghostscript'
   | 'latex'
-  | 'sharp'
-  | 'hls';
+  | 'sharp';
 
 export type ProposalIcon = 'mvp' | 'ai' | 'cloud' | 'audit';
 
@@ -100,7 +104,7 @@ export const products: Product[] = [
       es: 'Chat en vivo sobre cualquier página. Pegas un enlace y entras a la sala de quienes están viendo lo mismo.',
       en: 'Live chat about any web page. Paste a link and join the room of people looking at the same thing.',
     },
-    stack: ['go', 'svelte', 'websockets', 'gcp'],
+    stack: ['go', 'svelte', 'websockets', 'cloud-run'],
   },
   {
     id: 'anti',
@@ -112,7 +116,7 @@ export const products: Product[] = [
       es: 'Red social efímera y sin registro. Cada publicación nace con los minutos contados y los votos le dan más vida.',
       en: 'An ephemeral social network with no sign-up. Every post starts on a countdown, and votes buy it more time.',
     },
-    stack: ['astro', 'aws'],
+    stack: ['astro', 'aws-lambda'],
   },
   {
     id: 'cvelio',
@@ -124,7 +128,7 @@ export const products: Product[] = [
       es: 'Convierte un perfil profesional en un currículum a la medida de cada vacante. Es de código abierto.',
       en: 'Turns one career profile into a resume tailored to each job posting. It is open source.',
     },
-    stack: ['python', 'latex', 'claude-code', 'agy'],
+    stack: ['python', 'sqlite', 'latex', 'claude-code'],
   },
 ];
 
@@ -134,8 +138,8 @@ export const capabilities: {
   proof: { name: string; href: string }[];
 }[] = [
   {
-    name: { es: 'Plataformas web a la medida', en: 'Custom web platforms' },
-    techs: ['go', 'svelte', 'nextjs', 'typescript', 'astro', 'postgresql', 'tailwind'],
+    name: { es: 'Plataformas web', en: 'Web platforms' },
+    techs: ['go', 'svelte', 'nextjs', 'typescript', 'astro', 'postgresql', 'sqlite'],
     proof: [
       { name: 'Rexo', href: '#rexo' },
       { name: 'GoS', href: '#gos' },
@@ -144,7 +148,7 @@ export const capabilities: {
   },
   {
     name: { es: 'Cloud', en: 'Cloud' },
-    techs: ['aws', 'gcp', 'docker', 'kubernetes', 'terraform', 'cloudflare', 'github-actions'],
+    techs: ['aws-lambda', 'aws-s3', 'cloudfront', 'aws-sqs', 'cloud-run', 'firestore', 'terraform'],
     proof: [
       { name: 'GoS', href: '#gos' },
       { name: 'Rexo', href: '#rexo' },
@@ -153,30 +157,33 @@ export const capabilities: {
   },
   {
     name: { es: 'IA aplicada', en: 'Applied AI' },
-    techs: ['claude-code', 'codex', 'agy', 'mcp', 'python', 'rag', 'playwright'],
-    proof: [{ name: 'Cvelio', href: '#cvelio' }],
-  },
-  {
-    name: { es: 'Tiempo real', en: 'Real time' },
-    techs: ['websockets', 'go', 'nodejs', 'redis', 'valkey', 'grpc', 'webrtc'],
+    techs: ['claude-code', 'codex', 'agy', 'mcp', 'openrouter', 'python', 'playwright'],
     proof: [
-      { name: 'Mirna', href: '#mirna' },
-      { name: 'Mirna Sockets', href: '#mirna-sockets' },
-      { name: 'anti', href: '#anti' },
+      { name: 'Cvelio', href: '#cvelio' },
+      { name: 'Rexo', href: '#rexo' },
     ],
   },
   {
-    name: { es: 'Seguridad y privacidad', en: 'Security & privacy' },
-    techs: ['rust', 'aes', 'owasp', 'burp', 'zerotrust', 'oauth', 'cloudflare'],
+    name: { es: 'Tiempo real', en: 'Real-time' },
+    techs: ['websockets', 'go', 'nodejs', 'redis', 'valkey', 'grpc', 'polling'],
+    proof: [
+      { name: 'Mirna', href: '#mirna' },
+      { name: 'Mirna Sockets', href: '#mirna-sockets' },
+      { name: 'Rexo', href: '#rexo' },
+    ],
+  },
+  {
+    name: { es: 'Seguridad', en: 'Security' },
+    techs: ['rust', 'aes', 'owasp', 'burp', 'aws-waf', 'jwt', 'ssm'],
     proof: [
       { name: 'Stegi', href: '#stegi' },
-      { name: 'Cvelio', href: '#cvelio' },
+      { name: 'Rexo', href: '#rexo' },
       { name: 'GoS', href: '#gos' },
     ],
   },
   {
     name: { es: 'Multimedia', en: 'Multimedia' },
-    techs: ['ffmpeg', 'wasm', 'rust', 'webgl', 'latex', 'sharp', 'hls'],
+    techs: ['ffmpeg', 'gotenberg', 'ghostscript', 'latex', 'sharp', 'aws-s3'],
     proof: [
       { name: 'GoS', href: '#gos' },
       { name: 'Stegi', href: '#stegi' },
@@ -190,7 +197,7 @@ export const copy = {
     title: 'Durazno | Software a la medida',
     description: 'Durazno diseña, desarrolla y opera plataformas web, sistemas en la nube y productos con inteligencia artificial.',
     skip: 'Ir al contenido',
-    nav: { projects: 'Proyectos', services: 'Qué hacemos', contact: 'Contacto' },
+    nav: { projects: 'Proyectos', services: 'Servicios', contact: 'Contacto' },
     langSwitch: {
       label: 'Cambiar idioma',
       esLabel: 'Español (México)',
@@ -198,24 +205,27 @@ export const copy = {
     },
     hero: {
       title: 'Software a la medida, en línea y funcionando',
-      text: 'Diseñamos, desarrollamos y operamos plataformas web, sistemas en la nube y productos con inteligencia artificial.',
-      cta: 'Cuéntanos tu proyecto',
-      secondary: 'Ver proyectos',
+      text: 'Diseñamos, desarrollamos y operamos plataformas web, sistemas en la nube y productos con IA.',
+      cta: 'Mándanos un mensaje',
     },
     clients: {
-      title: 'Proyectos para clientes',
+      title: 'Proyectos',
       rexo: {
+        shipped: 'Lanzado en 3 meses',
         summary: 'Marketplace mexicano de refacciones automotrices que conecta talleres mecánicos con refaccionarias.',
         points: ['Búsqueda por vehículo, VIN, número de parte o descripción', 'Portales para talleres, refaccionarias y administración', 'Seguimiento de pedidos en un mismo lugar'],
-        stack: ['go', 'svelte', 'python', 'postgresql', 'aws'] as TechKey[],
+        tabs: ['Portada', 'Portal taller', 'Panel admin'] as const,
+        stack: ['go', 'svelte', 'python', 'postgresql', 'aws-lambda'] as TechKey[],
       },
       gos: {
-        summary: 'Sistema para levantar información y fotos de cajeros automáticos en campo y entregarlas como reportes.',
-        points: ['Captura desde el celular, en el sitio', 'Revisión y control por permisos', 'Reportes PDF que se generan solos'],
-        stack: ['nextjs', 'nodejs', 'go', 'terraform', 'aws'] as TechKey[],
+        shipped: 'En producción en 1 mes',
+        summary: 'Webapp mobile-first para levantar datos y fotos de cajeros automáticos en campo y entregarlos como reportes.',
+        points: ['Captura desde el celular en una webapp mobile-first', 'Revisión y control por permisos', 'Reportes PDF automáticos con Gotenberg'],
+        tabs: ['Dashboard', 'Webapp móvil'] as const,
+        stack: ['nextjs', 'nodejs', 'go', 'gotenberg', 'terraform'] as TechKey[],
       },
     },
-    products: { title: 'Productos propios', text: 'También construimos nuestras propias ideas. Estas están en línea y las puedes probar hoy.' },
+    products: { title: 'Productos', text: 'También construimos nuestras propias ideas. Están en línea y las puedes probar hoy.' },
     sockets: {
       title: 'Mirna Sockets',
       text: 'Plataforma para publicar servidores de WebSockets desde el navegador. Escribías tu código, lo publicabas con un botón y recibías una dirección lista para conectarte, con la consola en vivo.',
@@ -235,10 +245,10 @@ export const copy = {
       stack: ['go', 'rust', 'grpc'] as TechKey[],
     },
     services: {
-      title: 'Qué hacemos y dónde comprobarlo',
-      caption: 'Especialidades, tecnologías y proyectos comprobables de Durazno',
+      title: 'Servicios',
+      caption: 'Servicios, tecnologías y proyectos de Durazno',
       headers: {
-        area: 'Especialidad',
+        area: 'Área',
         tech: 'Tecnologías',
         proof: 'Proyectos',
       },
@@ -248,23 +258,23 @@ export const copy = {
       subtitle: 'Ingeniería rápida, código seguro e integraciones listas para producción.',
       metrics: [
         { value: '3 meses', label: 'Rexo en producción (marketplace + 3 portales)' },
-        { value: '1 mes', label: 'GoS en campo (app móvil + panel + reportes)' },
+        { value: '1 mes', label: 'GoS en campo (webapp mobile-first + panel + reportes)' },
         { value: '100%', label: 'Pentesting propio antes de cada lanzamiento' },
       ],
       items: [
-        { step: '01', name: 'Velocidad con arquitectura', text: 'Llevamos sistemas complejos a producción en semanas — como Rexo en 3 meses y GoS en 1 mes.' },
-        { step: '02', name: 'Integraciones reales', text: 'Conectamos pagos, facturación electrónica, logística, ERPs y APIs externas sin fricción.' },
-        { step: '03', name: 'Código seguro y pentesting', text: 'Diseñamos con seguridad desde el inicio y hacemos pentesting propio a cada sitio que construimos.' },
-        { step: '04', name: 'Avances en vivo y operación', text: 'Pruebas versiones reales cada semana; el mismo equipo despliega, monitorea y escala tu sistema.' },
+        { step: '01', name: 'Velocidad con arquitectura', text: 'Llevamos sistemas complejos a producción en semanas — Rexo en 3 meses y GoS en 1 mes.' },
+        { step: '02', name: 'Integraciones reales', text: 'Conectamos pagos, facturación CFDI, logística, correos y APIs externas sin fricción.' },
+        { step: '03', name: 'Código seguro y pentesting', text: 'Seguridad desde el diseño y pentesting propio a cada sitio que construimos.' },
+        { step: '04', name: 'Avances en vivo y operación', text: 'Pruebas versiones reales cada semana; el mismo equipo despliega y monitorea.' },
       ],
     },
     contact: {
-      badge: 'Respuesta inmediata · < 1 hora',
-      title: '¿Qué necesitas construir?',
-      text: 'Escríbenos qué problema quieres resolver y te decimos cómo lo haríamos.',
-      cta: 'Escribir un correo',
+      badge: 'Respuesta rápida · < 1 hora',
+      title: 'Hablemos',
+      text: 'Cuéntanos qué tienes en mente. Te ayudamos a dar el primer paso.',
+      cta: 'Mándanos un mensaje',
       selectedHint: 'Asunto listo:',
-      subject: 'Quiero hablar de un proyecto',
+      subject: 'Hola Durazno — quiero platicar de un proyecto',
       defaultBody: 'Hola equipo de Durazno,\n\nQuiero contarles sobre un proyecto:\n',
       optionsHeading: 'Elige un punto de partida (opcional)',
       options: [
@@ -311,7 +321,7 @@ export const copy = {
     title: 'Durazno | Custom software',
     description: 'Durazno designs, builds and runs web platforms, cloud systems and AI products.',
     skip: 'Skip to content',
-    nav: { projects: 'Projects', services: 'What we do', contact: 'Contact' },
+    nav: { projects: 'Projects', services: 'Services', contact: 'Contact' },
     langSwitch: {
       label: 'Switch language',
       esLabel: 'Español (México)',
@@ -320,23 +330,26 @@ export const copy = {
     hero: {
       title: 'Custom software, live and working',
       text: 'We design, build and run web platforms, cloud systems and AI products.',
-      cta: 'Tell us about your project',
-      secondary: 'See projects',
+      cta: 'Send us a message',
     },
     clients: {
-      title: 'Client projects',
+      title: 'Client work',
       rexo: {
+        shipped: 'Shipped in 3 months',
         summary: 'A Mexican auto parts marketplace that connects repair shops with parts stores.',
         points: ['Search by vehicle, VIN, part number or description', 'Portals for repair shops, parts stores and administrators', 'Order tracking in one place'],
-        stack: ['go', 'svelte', 'python', 'postgresql', 'aws'] as TechKey[],
+        tabs: ['Landing', 'Shop portal', 'Admin portal'] as const,
+        stack: ['go', 'svelte', 'python', 'postgresql', 'aws-lambda'] as TechKey[],
       },
       gos: {
-        summary: 'A system for collecting ATM data and photos in the field and delivering them as reports.',
-        points: ['On-site capture from a phone', 'Review and permission-based access', 'PDF reports that generate themselves'],
-        stack: ['nextjs', 'nodejs', 'go', 'terraform', 'aws'] as TechKey[],
+        shipped: 'Live in 1 month',
+        summary: 'A mobile-first webapp for collecting ATM data and photos in the field and delivering automated reports.',
+        points: ['On-site capture in a mobile-first webapp', 'Review and permission-based access', 'Automated PDF reports powered by Gotenberg'],
+        tabs: ['Dashboard', 'Mobile webapp'] as const,
+        stack: ['nextjs', 'nodejs', 'go', 'gotenberg', 'terraform'] as TechKey[],
       },
     },
-    products: { title: 'Our own products', text: 'We build our own ideas too. These are live, and you can try them today.' },
+    products: { title: 'Products', text: 'We build our own ideas too. These are live, and you can try them today.' },
     sockets: {
       title: 'Mirna Sockets',
       text: 'A platform for publishing WebSocket servers from the browser. You wrote your code, deployed it with one button and got an address ready to connect to, with a live console.',
@@ -356,10 +369,10 @@ export const copy = {
       stack: ['go', 'rust', 'grpc'] as TechKey[],
     },
     services: {
-      title: 'What we do, and where to check it',
-      caption: 'Durazno capabilities, technologies and live proof projects',
+      title: 'Services',
+      caption: 'Durazno services, technologies and proof projects',
       headers: {
-        area: 'Capability',
+        area: 'Area',
         tech: 'Technologies',
         proof: 'Projects',
       },
@@ -369,23 +382,23 @@ export const copy = {
       subtitle: 'Fast engineering, secure code and production-ready integrations.',
       metrics: [
         { value: '3 months', label: 'Rexo in production (marketplace + 3 portals)' },
-        { value: '1 month', label: 'GoS in the field (mobile app + dashboard + reports)' },
+        { value: '1 month', label: 'GoS in the field (mobile-first webapp + dashboard + reports)' },
         { value: '100%', label: 'In-house pentesting before every launch' },
       ],
       items: [
-        { step: '01', name: 'Speed with architecture', text: 'We ship complex systems to production in weeks — like Rexo in 3 months and GoS in 1 month.' },
-        { step: '02', name: 'Real-world integrations', text: 'We wire up payments, electronic invoicing, logistics, ERPs and external APIs seamlessly.' },
+        { step: '01', name: 'Speed with architecture', text: 'We ship complex systems to production in weeks — Rexo in 3 months and GoS in 1 month.' },
+        { step: '02', name: 'Real-world integrations', text: 'We wire up payments, electronic invoicing, logistics, email and external APIs seamlessly.' },
         { step: '03', name: 'Secure code & pentesting', text: 'Security by design: we audit and run in-house pentesting on every platform we build.' },
-        { step: '04', name: 'Live builds & continuous ops', text: 'You test live versions every week; the same team ships, monitors and scales your system.' },
+        { step: '04', name: 'Live builds & continuous ops', text: 'You test live versions every week; the same team ships and monitors.' },
       ],
     },
     contact: {
       badge: 'Fast reply · < 1 hour',
-      title: 'What do you need to build?',
-      text: 'Tell us the problem you want to solve and we will tell you how we would do it.',
-      cta: 'Send an email',
+      title: "Let's talk",
+      text: "Tell us what you have in mind. We'll help you figure out the next step.",
+      cta: 'Send us a message',
       selectedHint: 'Ready subject:',
-      subject: 'I want to talk about a project',
+      subject: 'Hi Durazno — let’s talk about a project',
       defaultBody: 'Hi Durazno team,\n\nI want to tell you about a project:\n',
       optionsHeading: 'Pick a starting point (optional)',
       options: [

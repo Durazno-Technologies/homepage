@@ -1,0 +1,403 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import type { Lang } from '../data/site';
+
+interface Slide {
+  id: string;
+  name: string;
+  href: string;
+  externalUrl?: string;
+  image: ImageMetadata;
+  tagline: string;
+  dark?: boolean;
+}
+
+interface Props {
+  lang: Lang;
+  slides: Slide[];
+}
+
+const { lang, slides } = Astro.props;
+const labels = lang === 'es'
+  ? {
+      region: 'Galería 3D de proyectos',
+      prev: 'Anterior',
+      next: 'Siguiente',
+      pause: 'Pausar rotación',
+      play: 'Reanudar rotación',
+      fullscreen: 'Pantalla completa',
+      close: 'Cerrar',
+      visit: 'Visitar sitio',
+      seeCase: 'Ver detalles',
+      hint: 'Clic para enfocar · Doble clic o botón para ampliar',
+      choose: 'Elegir proyecto',
+    }
+  : {
+      region: '3D project showcase',
+      prev: 'Previous',
+      next: 'Next',
+      pause: 'Pause rotation',
+      play: 'Resume rotation',
+      fullscreen: 'Fullscreen',
+      close: 'Close',
+      visit: 'Visit site',
+      seeCase: 'View details',
+      hint: 'Click to focus · Click active window to expand',
+      choose: 'Choose project',
+    };
+
+const serializedSlides = slides.map((s) => ({
+  id: s.id,
+  name: s.name,
+  href: s.href,
+  externalUrl: s.externalUrl || '',
+  tagline: s.tagline,
+}));
+---
+
+<div
+  class="compiz-root relative"
+  role="region"
+  aria-roledescription="carousel"
+  aria-label={labels.region}
+  data-compiz-ring
+  data-pause-label={labels.pause}
+  data-play-label={labels.play}
+  data-slides={JSON.stringify(serializedSlides)}
+>
+  <!-- 3D Compiz Ring Stage -->
+  <div class="compiz-stage relative mx-auto h-[290px] w-full sm:h-[380px] lg:h-[420px]">
+    {slides.map((slide, idx) => (
+      <button
+        type="button"
+        class:list={[
+          'compiz-card group absolute inset-x-0 top-1/2 mx-auto w-[78%] cursor-pointer overflow-hidden rounded-xl border text-left transition focus-visible:outline-3 focus-visible:outline-peach sm:w-[70%] lg:w-[68%]',
+          slide.dark
+            ? 'border-white/85 bg-[#121218] shadow-[0_28px_56px_-14px_rgb(16_15_40/0.58),0_0_0_1px_rgb(32_30_71/0.3)]'
+            : 'border-white bg-white shadow-[0_28px_56px_-14px_rgb(32_30_71/0.45),0_0_0_1px_rgb(32_30_71/0.12)]',
+        ]}
+        data-compiz-card
+        data-index={idx}
+        data-slot={idx}
+        aria-label={`${slide.name} — ${idx === 0 ? labels.fullscreen : labels.seeCase}`}
+        aria-current={idx === 0 ? 'true' : undefined}
+      >
+        <!-- Crisp Compiz/macOS window chrome so dark windows never bleed into each other -->
+        <div
+          class:list={[
+            'flex items-center justify-between border-b px-3 py-1.5 sm:px-3.5 sm:py-2',
+            slide.dark ? 'border-white/15 bg-[#1D1C2E] text-white/85' : 'border-navy/10 bg-[#F7F6FC] text-navy/80',
+          ]}
+        >
+          <span class="flex items-center gap-1.5" aria-hidden="true">
+            <span class="size-2 rounded-full bg-[#FF5F56]"></span>
+            <span class="size-2 rounded-full bg-[#FFBD2E]"></span>
+            <span class="size-2 rounded-full bg-[#27C93F]"></span>
+            <span class="ml-1.5 text-[11px] font-bold tracking-tight sm:text-xs">{slide.name}</span>
+          </span>
+          <span class="compiz-expand-hint hidden items-center gap-1 rounded-full bg-peach px-2 py-0.5 text-[10px] font-bold text-white opacity-0 transition-opacity duration-200 sm:inline-flex">
+            <span>{labels.fullscreen}</span>
+            <span aria-hidden="true">⤢</span>
+          </span>
+        </div>
+
+        <div class="relative aspect-[16/10] w-full overflow-hidden">
+          <Image
+            src={slide.image}
+            alt={slide.name}
+            widths={[480, 960, 1400]}
+            sizes="(min-width: 1024px) 520px, 78vw"
+            loading="eager"
+            fetchpriority={idx === 0 ? 'high' : undefined}
+            class="h-full w-full object-cover object-top"
+            data-compiz-img
+          />
+        </div>
+      </button>
+    ))}
+  </div>
+
+  <!-- Clean Compiz Control Bar -->
+  <div class="relative z-40 mt-2 flex flex-wrap items-center justify-center gap-2 sm:mt-3">
+    <button
+      type="button"
+      data-compiz-prev
+      aria-label={labels.prev}
+      class="inline-flex size-9 cursor-pointer items-center justify-center rounded-full border border-navy/15 bg-white text-navy shadow-xs transition hover:border-navy hover:bg-navy hover:text-white"
+    >
+      <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M10 3.5 5.5 8l4.5 4.5" />
+      </svg>
+    </button>
+
+    <div class="inline-flex flex-wrap items-center justify-center gap-1 rounded-full border border-navy/10 bg-white/90 p-1 shadow-xs backdrop-blur-sm" role="group" aria-label={labels.choose}>
+      {slides.map((slide, idx) => (
+        <button
+          type="button"
+          data-compiz-dot
+          data-index={idx}
+          aria-current={idx === 0 ? 'true' : undefined}
+          class="compiz-dot cursor-pointer rounded-full px-2.5 py-1 text-[11px] font-semibold transition sm:px-3 sm:text-xs"
+        >
+          {slide.name}
+        </button>
+      ))}
+    </div>
+
+    <button
+      type="button"
+      data-compiz-next
+      aria-label={labels.next}
+      class="inline-flex size-9 cursor-pointer items-center justify-center rounded-full border border-navy/15 bg-white text-navy shadow-xs transition hover:border-navy hover:bg-navy hover:text-white"
+    >
+      <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M6 3.5 10.5 8 6 12.5" />
+      </svg>
+    </button>
+
+    <button
+      type="button"
+      data-compiz-toggle
+      aria-label={labels.pause}
+      title={labels.pause}
+      class="inline-flex size-9 cursor-pointer items-center justify-center rounded-full border border-navy/15 bg-white text-navy shadow-xs transition hover:border-navy hover:bg-navy hover:text-white"
+    >
+      <svg data-icon-pause viewBox="0 0 16 16" width="12" height="12" fill="currentColor" aria-hidden="true">
+        <rect x="3.5" y="3" width="3" height="10" rx="0.8" />
+        <rect x="9.5" y="3" width="3" height="10" rx="0.8" />
+      </svg>
+      <svg data-icon-play viewBox="0 0 16 16" width="12" height="12" fill="currentColor" aria-hidden="true" class="hidden">
+        <path d="M4.5 3 13 8l-8.5 5V3z" />
+      </svg>
+    </button>
+  </div>
+
+  <p class="mt-2 text-center text-[11px] font-medium text-navy/55" aria-hidden="true">{labels.hint}</p>
+
+  <!-- Native <dialog> fullscreen Compiz focus viewer -->
+  <dialog
+    id="compiz-dialog"
+    closedby="any"
+    aria-labelledby="compiz-dialog-title"
+    class="compiz-dialog m-auto w-[min(94vw,1120px)] overflow-hidden rounded-2xl border border-white/15 bg-[#14122B] p-0 text-white shadow-[0_40px_100px_-20px_rgb(0_0_0/0.8)]"
+  >
+    <div class="flex items-center justify-between gap-4 border-b border-white/10 bg-[#0D0B20] px-4 py-3 sm:px-6">
+      <div class="min-w-0">
+        <h1 id="compiz-dialog-title" data-dlg-title class="truncate text-lg font-bold text-white sm:text-xl">Rexo</h1>
+        <p data-dlg-tagline class="truncate text-xs text-white/65 sm:text-sm"></p>
+      </div>
+      <div class="flex shrink-0 items-center gap-2">
+        <button
+          type="button"
+          data-dlg-prev
+          aria-label={labels.prev}
+          class="inline-flex size-9 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-white/5 text-white transition hover:bg-white/15"
+        >
+          ‹
+        </button>
+        <button
+          type="button"
+          data-dlg-next
+          aria-label={labels.next}
+          class="inline-flex size-9 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-white/5 text-white transition hover:bg-white/15"
+        >
+          ›
+        </button>
+        <form method="dialog">
+          <button
+            type="submit"
+            autofocus
+            aria-label={labels.close}
+            class="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-full bg-white px-3.5 text-sm font-semibold text-navy transition hover:bg-lime"
+          >
+            <span>{labels.close}</span>
+            <span aria-hidden="true">✕</span>
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <div class="relative flex max-h-[72vh] items-center justify-center overflow-auto bg-[#090817] p-3 sm:p-5">
+      <img data-dlg-img src="" alt="" class="max-h-[68vh] w-auto max-w-full rounded-lg shadow-2xl" />
+    </div>
+
+    <div class="flex flex-wrap items-center justify-end gap-3 border-t border-white/10 bg-[#0D0B20] px-4 py-3 sm:px-6">
+      <a
+        href="#rexo"
+        data-dlg-section
+        class="inline-flex min-h-10 items-center rounded-full border border-white/25 px-4 text-sm font-semibold text-white transition hover:bg-white/10"
+      >
+        {labels.seeCase}
+      </a>
+      <a
+        href="https://rexo.com.mx"
+        target="_blank"
+        rel="noopener"
+        data-dlg-external
+        class="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-peach px-5 text-sm font-semibold text-white transition hover:brightness-110"
+      >
+        <span>{labels.visit}</span>
+        <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </dialog>
+</div>
+
+<script is:inline>
+  (() => {
+    const root = document.querySelector('[data-compiz-ring]');
+    if (!root) return;
+
+    const cards = Array.from(root.querySelectorAll('[data-compiz-card]'));
+    const dots = Array.from(root.querySelectorAll('[data-compiz-dot]'));
+    const prevBtn = root.querySelector('[data-compiz-prev]');
+    const nextBtn = root.querySelector('[data-compiz-next]');
+    const toggleBtn = root.querySelector('[data-compiz-toggle]');
+    const iconPause = toggleBtn?.querySelector('[data-icon-pause]');
+    const iconPlay = toggleBtn?.querySelector('[data-icon-play]');
+    const pauseLabel = root.getAttribute('data-pause-label') || 'Pause';
+    const playLabel = root.getAttribute('data-play-label') || 'Play';
+    const slides = JSON.parse(root.getAttribute('data-slides') || '[]');
+    const dialog = root.querySelector('#compiz-dialog');
+    const dlgTitle = dialog?.querySelector('[data-dlg-title]');
+    const dlgTagline = dialog?.querySelector('[data-dlg-tagline]');
+    const dlgImg = dialog?.querySelector('[data-dlg-img]');
+    const dlgSection = dialog?.querySelector('[data-dlg-section]');
+    const dlgExternal = dialog?.querySelector('[data-dlg-external]');
+    const dlgPrev = dialog?.querySelector('[data-dlg-prev]');
+    const dlgNext = dialog?.querySelector('[data-dlg-next]');
+
+    const count = cards.length;
+    let active = 0;
+    let manualPaused = !matchMedia('(prefers-reduced-motion: no-preference)').matches;
+    let hoverPaused = false;
+    let timer = null;
+
+    const syncDialog = () => {
+      if (!dialog || !slides[active]) return;
+      const slide = slides[active];
+      const cardImg = cards[active].querySelector('[data-compiz-img]');
+      if (dlgTitle) dlgTitle.textContent = slide.name;
+      if (dlgTagline) dlgTagline.textContent = slide.tagline;
+      if (dlgImg && cardImg) {
+        dlgImg.setAttribute('src', cardImg.currentSrc || cardImg.getAttribute('src') || '');
+        dlgImg.setAttribute('alt', slide.name);
+      }
+      if (dlgSection) dlgSection.setAttribute('href', slide.href);
+      if (dlgExternal) {
+        if (slide.externalUrl) {
+          dlgExternal.setAttribute('href', slide.externalUrl);
+          dlgExternal.classList.remove('hidden');
+        } else {
+          dlgExternal.classList.add('hidden');
+        }
+      }
+    };
+
+    const render = () => {
+      cards.forEach((card, i) => {
+        const slot = (i - active + count) % count;
+        card.setAttribute('data-slot', String(slot));
+        if (slot === 0) card.setAttribute('aria-current', 'true');
+        else card.removeAttribute('aria-current');
+      });
+      dots.forEach((dot, i) => {
+        if (i === active) dot.setAttribute('aria-current', 'true');
+        else dot.removeAttribute('aria-current');
+      });
+      if (dialog?.open) syncDialog();
+    };
+
+    const go = (nextIdx) => {
+      active = (nextIdx + count) % count;
+      render();
+    };
+
+    const stopTimer = () => {
+      if (timer) {
+        clearInterval(timer);
+        timer = null;
+      }
+    };
+
+    const startTimer = () => {
+      stopTimer();
+      if (manualPaused || hoverPaused || dialog?.open) return;
+      timer = setInterval(() => go(active + 1), 4600);
+    };
+
+    const syncToggleUi = () => {
+      if (!toggleBtn) return;
+      toggleBtn.setAttribute('aria-label', manualPaused ? playLabel : pauseLabel);
+      toggleBtn.setAttribute('title', manualPaused ? playLabel : pauseLabel);
+      if (iconPause) iconPause.classList.toggle('hidden', manualPaused);
+      if (iconPlay) iconPlay.classList.toggle('hidden', !manualPaused);
+    };
+
+    const openFullscreen = (idx) => {
+      active = idx;
+      render();
+      syncDialog();
+      stopTimer();
+      if (dialog && typeof dialog.showModal === 'function') {
+        dialog.showModal();
+      }
+    };
+
+    cards.forEach((card, idx) => {
+      card.addEventListener('click', () => {
+        if (idx === active) openFullscreen(idx);
+        else {
+          go(idx);
+          startTimer();
+        }
+      });
+    });
+
+    dots.forEach((dot, idx) => {
+      dot.addEventListener('click', () => {
+        go(idx);
+        startTimer();
+      });
+    });
+
+    prevBtn?.addEventListener('click', () => { go(active - 1); startTimer(); });
+    nextBtn?.addEventListener('click', () => { go(active + 1); startTimer(); });
+    dlgPrev?.addEventListener('click', () => go(active - 1));
+    dlgNext?.addEventListener('click', () => go(active + 1));
+    dlgSection?.addEventListener('click', () => dialog?.close());
+
+    toggleBtn?.addEventListener('click', () => {
+      manualPaused = !manualPaused;
+      syncToggleUi();
+      if (manualPaused) stopTimer();
+      else startTimer();
+    });
+
+    root.addEventListener('pointerenter', () => { hoverPaused = true; stopTimer(); });
+    root.addEventListener('pointerleave', () => { hoverPaused = false; startTimer(); });
+    root.addEventListener('focusin', () => stopTimer());
+    root.addEventListener('focusout', (e) => {
+      if (!root.contains(e.relatedTarget)) startTimer();
+    });
+
+    if (dialog) {
+      dialog.addEventListener('close', () => startTimer());
+      // Fallback light-dismiss for browsers without <dialog closedby="any"> (e.g. Safari)
+      if (!('closedBy' in HTMLDialogElement.prototype)) {
+        let pressedOutside = false;
+        const outside = (e) => {
+          const r = dialog.getBoundingClientRect();
+          return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+        };
+        dialog.addEventListener('pointerdown', (e) => { pressedOutside = outside(e); });
+        dialog.addEventListener('pointerup', (e) => { if (pressedOutside && outside(e)) dialog.close(); });
+      }
+    }
+
+    render();
+    syncToggleUi();
+    startTimer();
+  })();
+</script>

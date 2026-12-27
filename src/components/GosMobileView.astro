@@ -1,0 +1,101 @@
+---
+import type { Lang } from '../data/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = lang === 'es'
+  ? {
+      badge: 'Webapp mobile-first',
+      site: 'Cajero #F204',
+      place: 'Plaza Norte · GPS verificado',
+      photos: 'Evidencia fotográfica',
+      labels: ['Frontal', 'Tablero', 'Entorno'],
+      statusLabel: 'Estado del folio',
+      statusValue: 'Listo para revisión',
+      pdfBtn: 'Generar reporte PDF automático',
+      synced: 'Sincronizado hace 12 s',
+    }
+  : {
+      badge: 'Mobile-first webapp',
+      site: 'ATM #F204',
+      place: 'Plaza Norte · GPS verified',
+      photos: 'Photo evidence',
+      labels: ['Front', 'Keypad', 'Surroundings'],
+      statusLabel: 'Submission status',
+      statusValue: 'Ready for review',
+      pdfBtn: 'Generate automated PDF report',
+      synced: 'Synced 12s ago',
+    };
+---
+
+<div
+  class="flex items-center justify-center py-2"
+  role="img"
+  aria-label={lang === 'es' ? 'Vista móvil de la webapp GoS con datos anonimizados' : 'GoS mobile-first webapp view with anonymized data'}
+>
+  <div class="w-[260px] rounded-[2.2rem] border-[7px] border-navy bg-navy p-1 shadow-[0_24px_50px_-16px_rgb(32_30_71/0.45)] sm:w-[276px]" aria-hidden="true">
+    <div class="overflow-hidden rounded-[1.75rem] bg-[#F8FAFC] text-[#0F172A]">
+      <!-- Top notch bar -->
+      <div class="flex items-center justify-between bg-white px-5 pt-2.5 pb-1.5 text-[10px] font-bold text-slate-600">
+        <span>09:41</span>
+        <span class="h-3.5 w-14 rounded-full bg-navy"></span>
+        <span>5G</span>
+      </div>
+
+      <!-- App header -->
+      <div class="border-b border-slate-200/80 bg-white px-4 py-2.5">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-extrabold text-blue-700">GoS · Campo</span>
+          <span class="rounded-full bg-emerald-50 px-2 py-0.5 text-[8.5px] font-bold text-emerald-700">{t.badge}</span>
+        </div>
+        <p class="mt-1.5 text-sm font-extrabold text-slate-900">{t.site}</p>
+        <p class="text-[10px] text-slate-500">📍 {t.place}</p>
+      </div>
+
+      <!-- Body -->
+      <div class="space-y-3 p-3.5">
+        <div>
+          <p class="text-[9.5px] font-bold tracking-wide text-slate-500 uppercase">{t.photos}</p>
+          <div class="mt-1.5 grid grid-cols-3 gap-2">
+            {t.labels.map((label, i) => (
+              <div class="overflow-hidden rounded-lg border border-slate-200 bg-white p-1 shadow-2xs">
+                <div class:list={[
+                  'relative flex aspect-square items-center justify-center rounded-md',
+                  i === 0 && 'bg-gradient-to-br from-blue-600 to-navy',
+                  i === 1 && 'bg-gradient-to-br from-slate-700 to-slate-900',
+                  i === 2 && 'bg-gradient-to-br from-emerald-600 to-teal-900',
+                ]}>
+                  <span class="absolute top-1 right-1 flex size-3.5 items-center justify-center rounded-full bg-lime text-[8px] font-black text-navy">✓</span>
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="1.8">
+                    <rect x="4" y="6" width="16" height="12" rx="2" />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg>
+                </div>
+                <p class="mt-1 truncate text-center text-[8px] font-semibold text-slate-700">{label}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div class="rounded-xl border border-slate-200/80 bg-white p-2.5">
+          <div class="flex items-center justify-between text-[9.5px]">
+            <span class="text-slate-500">{t.statusLabel}</span>
+            <span class="rounded-full bg-emerald-500 px-2 py-0.5 text-[8.5px] font-bold text-white">{t.statusValue}</span>
+          </div>
+          <div class="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
+            <div class="h-full w-full rounded-full bg-emerald-500"></div>
+          </div>
+        </div>
+
+        <div class="rounded-xl bg-navy px-3 py-2.5 text-center text-[10.5px] font-bold text-white shadow-sm">
+          {t.pdfBtn}
+        </div>
+
+        <p class="text-center text-[9px] text-slate-400">● {t.synced}</p>
+      </div>
+    </div>
+  </div>
+</div>

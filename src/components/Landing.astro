@@ -5,7 +5,9 @@ import Status from './Status.astro';
 import FlagSwitch from './FlagSwitch.astro';
 import TechBadge from './TechBadge.astro';
 import SocialIcon from './SocialIcon.astro';
+import CompizShowcase from './CompizShowcase.astro';
 import GosDashboard from './GosDashboard.astro';
+import GosMobileView from './GosMobileView.astro';
 import SocketEditor from './SocketEditor.astro';
 import DuelBoard from './DuelBoard.astro';
 import ProcessDiagram from './ProcessDiagram.astro';
@@ -13,6 +15,8 @@ import ContactSection from './ContactSection.astro';
 import logoColor from '../assets/logos/logo-color.svg?url';
 import logoWhite from '../assets/logos/logo-white-lime.svg?url';
 import rexo from '../assets/proyectos/rexo.webp';
+import rexoTaller from '../assets/proyectos/rexo-taller.webp';
+import rexoAdmin from '../assets/proyectos/rexo-admin.webp';
 import stegi from '../assets/proyectos/stegi.webp';
 import mirna from '../assets/proyectos/mirna.webp';
 import anti from '../assets/proyectos/anti.webp';
@@ -25,8 +29,55 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = copy[lang];
-const mailto = `mailto:${email}?subject=${encodeURIComponent(t.contact.subject)}`;
 const external = { target: '_blank', rel: 'noopener' };
+
+const compizSlides = [
+  {
+    id: 'rexo',
+    name: 'Rexo',
+    href: '#rexo',
+    externalUrl: 'https://rexo.com.mx',
+    image: rexo,
+    tagline: t.clients.rexo.summary,
+    dark: true,
+  },
+  {
+    id: 'mirna',
+    name: 'Mirna',
+    href: '#mirna',
+    externalUrl: 'https://mirna.durazno.org',
+    image: mirna,
+    tagline: products[1].summary[lang],
+    dark: false,
+  },
+  {
+    id: 'anti',
+    name: 'anti',
+    href: '#anti',
+    externalUrl: 'https://anti.durazno.org',
+    image: anti,
+    tagline: products[2].summary[lang],
+    dark: true,
+  },
+  {
+    id: 'stegi',
+    name: 'Stegi',
+    href: '#stegi',
+    externalUrl: 'https://stegi.durazno.org',
+    image: stegi,
+    tagline: products[0].summary[lang],
+    dark: false,
+  },
+  {
+    id: 'cvelio',
+    name: 'Cvelio',
+    href: '#cvelio',
+    externalUrl: 'https://cvelio.durazno.org',
+    image: cvelio,
+    tagline: products[3].summary[lang],
+    dark: false,
+  },
+];
 ---
 
 <Layout lang={lang} title={t.title} description={t.description}>
@@ -52,93 +103,65 @@ const external = { target: '_blank', rel: 'noopener' };
     </div>
   </header>
 
-  <!-- Hero with 5-project interactive showcase -->
-  <div class="relative overflow-hidden bg-mist dot-grid" style="background-image: radial-gradient(circle at 78% 36%, rgb(255 75 31 / 0.08), transparent 44%), radial-gradient(circle at 20% 85%, rgb(125 217 52 / 0.08), transparent 40%), radial-gradient(rgb(32 30 71 / 0.075) 1px, transparent 1px); background-size: 100% 100%, 100% 100%, 24px 24px;">
-    <section class="wrap grid items-center gap-10 pt-8 pb-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-12 lg:pt-14 lg:pb-24">
+  <!-- Hero: 1 focused CTA + Compiz Fusion 3D Ring Showcase -->
+  <div class="relative overflow-x-clip bg-mist dot-grid" style="background-image: radial-gradient(circle at 74% 40%, rgb(255 75 31 / 0.09), transparent 44%), radial-gradient(circle at 20% 85%, rgb(125 217 52 / 0.08), transparent 40%), radial-gradient(rgb(32 30 71 / 0.075) 1px, transparent 1px); background-size: 100% 100%, 100% 100%, 24px 24px;">
+    <section class="wrap grid items-center gap-8 pt-8 pb-12 lg:grid-cols-[minmax(0,4.6fr)_minmax(0,7.4fr)] lg:gap-10 lg:pt-12 lg:pb-16">
       <div>
         <h1 class="text-[2.6rem] leading-[1.03] sm:text-6xl lg:text-[4rem]">{t.hero.title}</h1>
-        <p class="mt-6 max-w-[34rem] text-lg leading-relaxed font-medium text-navy/85 sm:text-xl">{t.hero.text}</p>
-        <div class="mt-8 flex flex-wrap gap-3">
-          <a href={mailto} class="group button bg-navy text-white hover:bg-peach">
+        <p class="mt-6 max-w-[32rem] text-lg leading-relaxed font-medium text-navy/85 sm:text-xl">{t.hero.text}</p>
+        <div class="mt-8">
+          <a href="#contacto" class="group button bg-navy text-white hover:bg-peach">
             <span>{t.hero.cta}</span>
             <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ml-2 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">
               <path d="M4 10h12M11 5l5 5-5 5" />
             </svg>
           </a>
-          <a href="#proyectos" class="button border-2 border-navy bg-white/70 hover:bg-navy hover:text-white">{t.hero.secondary}</a>
         </div>
       </div>
 
-      <!-- Desktop 5-project layered interactive collage -->
-      <div class="relative hidden sm:block sm:pb-[34%] lg:-mr-16 xl:-mr-24">
-        <a href="#rexo" class="group relative z-10 block w-[86%] transition duration-300 hover:z-30 hover:-translate-y-2 hover:scale-[1.02]">
-          <Image src={rexo} alt={`${t.screenshot} Rexo`} widths={[640, 960, 1400]} sizes="(min-width: 1024px) 660px, 80vw" loading="eager" fetchpriority="high" class="window w-full" />
-          <span class="pointer-events-none absolute top-2.5 left-2.5 rounded-full bg-navy/85 px-2.5 py-0.5 text-[11px] font-bold text-white opacity-0 shadow transition-opacity duration-200 group-hover:opacity-100">Rexo</span>
-        </a>
-
-        <a href="#anti" class="hero-float-c group absolute top-[6%] right-0 z-20 w-[34%] transition duration-300 hover:z-40 hover:-translate-y-2 hover:scale-[1.04]">
-          <div class="hero-enter-b">
-            <Image src={anti} alt={`${t.screenshot} anti`} widths={[360, 720]} sizes="(min-width: 1024px) 260px, 32vw" loading="eager" class="window aspect-[16/11] w-full object-cover object-top" />
-            <span class="pointer-events-none absolute top-2 left-2 rounded-full bg-navy/85 px-2 py-0.5 text-[10px] font-bold text-white opacity-0 shadow transition-opacity duration-200 group-hover:opacity-100">anti</span>
-          </div>
-        </a>
-
-        <a href="#mirna" class="hero-float-b group absolute right-[6%] bottom-[3%] z-20 w-[44%] transition duration-300 hover:z-40 hover:-translate-y-2 hover:scale-[1.03]">
-          <div class="hero-enter-b">
-            <Image src={mirna} alt={`${t.screenshot} Mirna`} widths={[400, 800]} sizes="(min-width: 1024px) 340px, 40vw" loading="eager" class="window w-full" />
-            <span class="pointer-events-none absolute top-2 left-2 rounded-full bg-navy/85 px-2 py-0.5 text-[10px] font-bold text-white opacity-0 shadow transition-opacity duration-200 group-hover:opacity-100">Mirna</span>
-          </div>
-        </a>
-
-        <a href="#stegi" class="hero-float-a group absolute bottom-0 left-[2%] z-20 w-[36%] transition duration-300 hover:z-40 hover:-translate-y-2 hover:scale-[1.04]">
-          <div class="hero-enter-a">
-            <Image src={stegi} alt={`${t.screenshot} Stegi`} widths={[400, 800]} sizes="(min-width: 1024px) 280px, 34vw" loading="eager" class="window w-full" />
-            <span class="pointer-events-none absolute top-2 left-2 rounded-full bg-navy/85 px-2 py-0.5 text-[10px] font-bold text-white opacity-0 shadow transition-opacity duration-200 group-hover:opacity-100">Stegi</span>
-          </div>
-        </a>
-
-        <a href="#cvelio" class="hero-float-c group absolute bottom-[22%] left-[31%] z-10 w-[26%] transition duration-300 hover:z-40 hover:-translate-y-2 hover:scale-[1.05]">
-          <div class="hero-enter-a">
-            <Image src={cvelio} alt={`${t.screenshot} Cvelio`} widths={[320, 640]} sizes="(min-width: 1024px) 200px, 24vw" loading="eager" class="window w-full" />
-            <span class="pointer-events-none absolute top-2 left-2 rounded-full bg-navy/85 px-2 py-0.5 text-[10px] font-bold text-white opacity-0 shadow transition-opacity duration-200 group-hover:opacity-100">Cvelio</span>
-          </div>
-        </a>
-      </div>
-
-      <!-- Mobile clean 5-project gallery (zero overlap) -->
-      <div class="grid gap-3 sm:hidden">
-        <a href="#rexo" class="block">
-          <Image src={rexo} alt={`${t.screenshot} Rexo`} widths={[640, 960]} sizes="92vw" loading="eager" fetchpriority="high" class="window w-full" />
-        </a>
-        <div class="grid grid-cols-2 gap-3">
-          <a href="#mirna" class="block overflow-hidden rounded-lg bg-[#E4DEFF] p-1.5 shadow-sm">
-            <Image src={mirna} alt={`${t.screenshot} Mirna`} widths={[400]} sizes="44vw" loading="eager" class="aspect-[16/10] w-full rounded object-cover object-top" />
-          </a>
-          <a href="#anti" class="block overflow-hidden rounded-lg bg-[#EAF3C6] p-1.5 shadow-sm">
-            <Image src={anti} alt={`${t.screenshot} anti`} widths={[400]} sizes="44vw" loading="eager" class="aspect-[16/10] w-full rounded object-cover object-top" />
-          </a>
-          <a href="#stegi" class="block overflow-hidden rounded-lg bg-[#FBE3D4] p-1.5 shadow-sm">
-            <Image src={stegi} alt={`${t.screenshot} Stegi`} widths={[400]} sizes="44vw" loading="eager" class="aspect-[16/10] w-full rounded object-cover object-top" />
-          </a>
-          <a href="#cvelio" class="block overflow-hidden rounded-lg bg-[#F0DFE1] p-1.5 shadow-sm">
-            <Image src={cvelio} alt={`${t.screenshot} Cvelio`} widths={[400]} sizes="44vw" loading="eager" class="aspect-[16/10] w-full rounded object-cover object-top" />
-          </a>
-        </div>
-      </div>
+      <CompizShowcase lang={lang} slides={compizSlides} />
     </section>
   </div>
 
   <main id="contenido">
-    <!-- Client projects -->
+    <!-- Client projects (multi-screen manual tab switchers) -->
     <section id="proyectos" class="wrap py-16 sm:py-24">
       <h2 class="reveal text-4xl sm:text-5xl">{t.clients.title}</h2>
 
       <article id="rexo" class="reveal mt-10 grid items-center gap-8 sm:mt-14 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-14">
-        <div class="group rounded-2xl bg-[#FBF1BF] p-5 sm:p-10">
-          <Image src={rexo} alt={`${t.screenshot} Rexo`} widths={[640, 1280]} sizes="(min-width: 1024px) 640px, 88vw" class="window w-full transition-transform duration-300 group-hover:-translate-y-1.5" />
+        <div class="rounded-2xl bg-[#FBF1BF] p-4 sm:p-6" data-tab-group>
+          <div class="mb-3 flex flex-wrap gap-1.5" role="tablist" aria-label="Rexo">
+            {t.clients.rexo.tabs.map((tabLabel, idx) => (
+              <button
+                type="button"
+                role="tab"
+                data-tab-btn={idx}
+                aria-selected={idx === 0 ? 'true' : 'false'}
+                class="project-tab cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-bold transition"
+              >
+                {tabLabel}
+              </button>
+            ))}
+          </div>
+
+          <div role="tabpanel" data-tab-panel="0">
+            <Image src={rexo} alt={`${t.screenshot} Rexo`} widths={[640, 1280]} sizes="(min-width: 1024px) 640px, 88vw" class="window aspect-[16/10] w-full object-cover object-top" />
+          </div>
+          <div role="tabpanel" data-tab-panel="1" hidden>
+            <Image src={rexoTaller} alt="Rexo — Portal taller" widths={[640, 1280]} sizes="(min-width: 1024px) 640px, 88vw" class="window aspect-[16/10] w-full object-cover object-top" />
+          </div>
+          <div role="tabpanel" data-tab-panel="2" hidden>
+            <Image src={rexoAdmin} alt="Rexo — Panel admin" widths={[640, 1280]} sizes="(min-width: 1024px) 640px, 88vw" class="window aspect-[16/10] w-full object-cover object-top" />
+          </div>
         </div>
+
         <div>
-          <Status state="live">{t.status.live}</Status>
+          <div class="flex flex-wrap items-center gap-2">
+            <Status state="live">{t.status.live}</Status>
+            <span class="inline-flex items-center rounded-full bg-peach/15 px-3 py-1 text-xs font-bold text-[#B82C0B]">
+              {t.clients.rexo.shipped}
+            </span>
+          </div>
           <h3 class="mt-3 text-3xl sm:text-4xl">Rexo</h3>
           <p class="mt-3 text-lg leading-relaxed text-navy/85">{t.clients.rexo.summary}</p>
           <ul class="mt-5 divide-y divide-silver border-y border-silver">
@@ -158,7 +181,12 @@ const external = { target: '_blank', rel: 'noopener' };
 
       <article id="gos" class="reveal mt-16 grid items-center gap-8 sm:mt-24 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">
         <div class="order-2 lg:order-1">
-          <Status state="private">{t.status.private}</Status>
+          <div class="flex flex-wrap items-center gap-2">
+            <Status state="private">{t.status.private}</Status>
+            <span class="inline-flex items-center rounded-full bg-[#E9F9DB] px-3 py-1 text-xs font-bold text-[#1F4A05]">
+              {t.clients.gos.shipped}
+            </span>
+          </div>
           <h3 class="mt-3 text-3xl sm:text-4xl">GoS</h3>
           <p class="mt-3 text-lg leading-relaxed text-navy/85">{t.clients.gos.summary}</p>
           <ul class="mt-5 divide-y divide-silver border-y border-silver">
@@ -168,13 +196,33 @@ const external = { target: '_blank', rel: 'noopener' };
             {t.clients.gos.stack.map((tech) => <TechBadge tech={tech} compact />)}
           </div>
         </div>
-        <div class="order-1 rounded-2xl bg-[#DDE4FC] p-3 sm:p-6 lg:order-2">
-          <GosDashboard lang={lang} />
+
+        <div class="order-1 rounded-2xl bg-[#DDE4FC] p-3 sm:p-5 lg:order-2" data-tab-group>
+          <div class="mb-3 flex flex-wrap gap-1.5" role="tablist" aria-label="GoS">
+            {t.clients.gos.tabs.map((tabLabel, idx) => (
+              <button
+                type="button"
+                role="tab"
+                data-tab-btn={idx}
+                aria-selected={idx === 0 ? 'true' : 'false'}
+                class="project-tab cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-bold transition"
+              >
+                {tabLabel}
+              </button>
+            ))}
+          </div>
+
+          <div role="tabpanel" data-tab-panel="0">
+            <GosDashboard lang={lang} />
+          </div>
+          <div role="tabpanel" data-tab-panel="1" hidden>
+            <GosMobileView lang={lang} />
+          </div>
         </div>
       </article>
     </section>
 
-    <!-- Own products -->
+    <!-- Own products (1 strong screenshot each) -->
     <section class="bg-mist py-16 sm:py-24">
       <div class="wrap">
         <div class="reveal">
@@ -250,9 +298,9 @@ const external = { target: '_blank', rel: 'noopener' };
       </div>
     </section>
 
-    <!-- Capabilities responsive semantic table -->
+    <!-- Services responsive semantic table (100% real stack) -->
     <section id="servicios" class="wrap py-16 sm:py-24">
-      <h2 id="servicios-heading" class="reveal max-w-[16ch] text-4xl sm:text-5xl">{t.services.title}</h2>
+      <h2 id="servicios-heading" class="reveal text-4xl sm:text-5xl">{t.services.title}</h2>
 
       <div
         class="table-wrapper reveal mt-10 sm:mt-14"
@@ -299,7 +347,7 @@ const external = { target: '_blank', rel: 'noopener' };
       </div>
     </section>
 
-    <!-- Process & Security Proof Section -->
+    <!-- Process, Security & Integrations Proof -->
     <section class="wrap pb-16 sm:pb-24">
       <ProcessDiagram
         title={t.how.title}
@@ -309,7 +357,7 @@ const external = { target: '_blank', rel: 'noopener' };
       />
     </section>
 
-    <!-- Interactive contact section with starter proposals -->
+    <!-- Interactive contact section -->
     <ContactSection
       email={email}
       badge={t.contact.badge}
@@ -348,4 +396,22 @@ const external = { target: '_blank', rel: 'noopener' };
       <p class="border-t border-white/15 pt-6 text-sm text-white/70">© {new Date().getFullYear()} Durazno. {t.rights}</p>
     </div>
   </footer>
+
+  <script is:inline>
+    (() => {
+      document.querySelectorAll('[data-tab-group]').forEach((group) => {
+        const btns = Array.from(group.querySelectorAll('[data-tab-btn]'));
+        const panels = Array.from(group.querySelectorAll('[data-tab-panel]'));
+        btns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const target = btn.getAttribute('data-tab-btn');
+            btns.forEach((b) => b.setAttribute('aria-selected', String(b === btn)));
+            panels.forEach((p) => {
+              p.hidden = p.getAttribute('data-tab-panel') !== target;
+            });
+          });
+        });
+      });
+    })();
+  </script>
 </Layout>
