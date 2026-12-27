@@ -7,6 +7,13 @@ const { live = true } = Astro.props;
 ---
 
 <p class="flex items-center gap-2 text-sm font-medium">
-  <span class:list={['size-2.5 rounded-full', live ? 'bg-lime' : 'border-2 border-current']} aria-hidden="true"></span>
+  {live ? (
+    <span class="relative inline-flex size-2.5 items-center justify-center" aria-hidden="true">
+      <span class="status-pulse absolute inline-flex size-full rounded-full bg-lime opacity-75"></span>
+      <span class="relative inline-flex size-2.5 rounded-full bg-lime"></span>
+    </span>
+  ) : (
+    <span class="size-2.5 rounded-full border-2 border-current" aria-hidden="true"></span>
+  )}
   <slot />
 </p>

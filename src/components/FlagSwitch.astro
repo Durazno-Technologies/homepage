@@ -1,0 +1,130 @@
+---
+import { copy, type Lang } from '../data/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const labels = copy[lang].langSwitch;
+---
+
+<div class="inline-flex items-center gap-0.5 rounded-full border border-navy/10 bg-navy/[0.06] p-1" role="group" aria-label={labels.label}>
+  {lang === 'es' ? (
+    <span
+      aria-current="page"
+      title={labels.esLabel}
+      class="inline-flex h-8 w-10 items-center justify-center rounded-full bg-white shadow-[0_1px_3px_rgb(32_30_71/0.14)]"
+    >
+      <span class="sr-only">{labels.esLabel}</span>
+      <svg viewBox="0 0 22 16" width="22" height="16" class="rounded-[2.5px]" aria-hidden="true">
+        <rect width="7.34" height="16" fill="#006847" />
+        <rect x="7.33" width="7.34" height="16" fill="#FFFFFF" />
+        <rect x="14.66" width="7.34" height="16" fill="#CE1126" />
+        <circle cx="11" cy="7.6" r="2.1" fill="#8C5A2B" />
+        <path d="M9.6 8.3c.35.9 1.05 1.3 1.4 1.3s1.05-.4 1.4-1.3" fill="none" stroke="#006847" stroke-width="0.7" stroke-linecap="round" />
+        <rect x="0.25" y="0.25" width="21.5" height="15.5" rx="2.25" fill="none" stroke="rgba(32,30,71,0.14)" stroke-width="0.5" />
+      </svg>
+    </span>
+  ) : (
+    <a
+      href="/"
+      hreflang="es"
+      aria-label={labels.esLabel}
+      title={labels.esLabel}
+      class="inline-flex h-8 w-10 items-center justify-center rounded-full opacity-65 transition duration-200 hover:scale-105 hover:bg-white/60 hover:opacity-100"
+    >
+      <svg viewBox="0 0 22 16" width="22" height="16" class="rounded-[2.5px]" aria-hidden="true">
+        <rect width="7.34" height="16" fill="#006847" />
+        <rect x="7.33" width="7.34" height="16" fill="#FFFFFF" />
+        <rect x="14.66" width="7.34" height="16" fill="#CE1126" />
+        <circle cx="11" cy="7.6" r="2.1" fill="#8C5A2B" />
+        <path d="M9.6 8.3c.35.9 1.05 1.3 1.4 1.3s1.05-.4 1.4-1.3" fill="none" stroke="#006847" stroke-width="0.7" stroke-linecap="round" />
+        <rect x="0.25" y="0.25" width="21.5" height="15.5" rx="2.25" fill="none" stroke="rgba(32,30,71,0.14)" stroke-width="0.5" />
+      </svg>
+    </a>
+  )}
+
+  {lang === 'en' ? (
+    <span
+      aria-current="page"
+      title={labels.enLabel}
+      class="inline-flex h-8 w-10 items-center justify-center rounded-full bg-white shadow-[0_1px_3px_rgb(32_30_71/0.14)]"
+    >
+      <span class="sr-only">{labels.enLabel}</span>
+      <svg viewBox="0 0 22 16" width="22" height="16" class="rounded-[2.5px]" aria-hidden="true">
+        <rect width="22" height="16" fill="#FFFFFF" />
+        <rect y="0" width="22" height="1.23" fill="#B22234" />
+        <rect y="2.46" width="22" height="1.23" fill="#B22234" />
+        <rect y="4.92" width="22" height="1.23" fill="#B22234" />
+        <rect y="7.38" width="22" height="1.23" fill="#B22234" />
+        <rect y="9.85" width="22" height="1.23" fill="#B22234" />
+        <rect y="12.31" width="22" height="1.23" fill="#B22234" />
+        <rect y="14.77" width="22" height="1.23" fill="#B22234" />
+        <rect width="9.2" height="8.62" fill="#3C3B6E" />
+        <g fill="#FFFFFF">
+          <circle cx="1.6" cy="1.5" r="0.45" />
+          <circle cx="3.6" cy="1.5" r="0.45" />
+          <circle cx="5.6" cy="1.5" r="0.45" />
+          <circle cx="7.6" cy="1.5" r="0.45" />
+          <circle cx="2.6" cy="3" r="0.45" />
+          <circle cx="4.6" cy="3" r="0.45" />
+          <circle cx="6.6" cy="3" r="0.45" />
+          <circle cx="1.6" cy="4.5" r="0.45" />
+          <circle cx="3.6" cy="4.5" r="0.45" />
+          <circle cx="5.6" cy="4.5" r="0.45" />
+          <circle cx="7.6" cy="4.5" r="0.45" />
+          <circle cx="2.6" cy="6" r="0.45" />
+          <circle cx="4.6" cy="6" r="0.45" />
+          <circle cx="6.6" cy="6" r="0.45" />
+          <circle cx="1.6" cy="7.4" r="0.45" />
+          <circle cx="3.6" cy="7.4" r="0.45" />
+          <circle cx="5.6" cy="7.4" r="0.45" />
+          <circle cx="7.6" cy="7.4" r="0.45" />
+        </g>
+        <rect x="0.25" y="0.25" width="21.5" height="15.5" rx="2.25" fill="none" stroke="rgba(32,30,71,0.14)" stroke-width="0.5" />
+      </svg>
+    </span>
+  ) : (
+    <a
+      href="/en/"
+      hreflang="en"
+      aria-label={labels.enLabel}
+      title={labels.enLabel}
+      class="inline-flex h-8 w-10 items-center justify-center rounded-full opacity-65 transition duration-200 hover:scale-105 hover:bg-white/60 hover:opacity-100"
+    >
+      <svg viewBox="0 0 22 16" width="22" height="16" class="rounded-[2.5px]" aria-hidden="true">
+        <rect width="22" height="16" fill="#FFFFFF" />
+        <rect y="0" width="22" height="1.23" fill="#B22234" />
+        <rect y="2.46" width="22" height="1.23" fill="#B22234" />
+        <rect y="4.92" width="22" height="1.23" fill="#B22234" />
+        <rect y="7.38" width="22" height="1.23" fill="#B22234" />
+        <rect y="9.85" width="22" height="1.23" fill="#B22234" />
+        <rect y="12.31" width="22" height="1.23" fill="#B22234" />
+        <rect y="14.77" width="22" height="1.23" fill="#B22234" />
+        <rect width="9.2" height="8.62" fill="#3C3B6E" />
+        <g fill="#FFFFFF">
+          <circle cx="1.6" cy="1.5" r="0.45" />
+          <circle cx="3.6" cy="1.5" r="0.45" />
+          <circle cx="5.6" cy="1.5" r="0.45" />
+          <circle cx="7.6" cy="1.5" r="0.45" />
+          <circle cx="2.6" cy="3" r="0.45" />
+          <circle cx="4.6" cy="3" r="0.45" />
+          <circle cx="6.6" cy="3" r="0.45" />
+          <circle cx="1.6" cy="4.5" r="0.45" />
+          <circle cx="3.6" cy="4.5" r="0.45" />
+          <circle cx="5.6" cy="4.5" r="0.45" />
+          <circle cx="7.6" cy="4.5" r="0.45" />
+          <circle cx="2.6" cy="6" r="0.45" />
+          <circle cx="4.6" cy="6" r="0.45" />
+          <circle cx="6.6" cy="6" r="0.45" />
+          <circle cx="1.6" cy="7.4" r="0.45" />
+          <circle cx="3.6" cy="7.4" r="0.45" />
+          <circle cx="5.6" cy="7.4" r="0.45" />
+          <circle cx="7.6" cy="7.4" r="0.45" />
+        </g>
+        <rect x="0.25" y="0.25" width="21.5" height="15.5" rx="2.25" fill="none" stroke="rgba(32,30,71,0.14)" stroke-width="0.5" />
+      </svg>
+    </a>
+  )}
+</div>

@@ -1,0 +1,227 @@
+---
+import type { ProposalIcon } from '../data/site';
+
+interface OptionItem {
+  readonly id: string;
+  readonly icon: ProposalIcon;
+  readonly title: string;
+  readonly text: string;
+  readonly subject: string;
+  readonly body: string;
+}
+
+interface Props {
+  email: string;
+  badge: string;
+  title: string;
+  text: string;
+  cta: string;
+  copyEmail: string;
+  copied: string;
+  selectedHint: string;
+  defaultSubject: string;
+  defaultBody: string;
+  optionsHeading: string;
+  options: readonly OptionItem[];
+}
+
+const {
+  email,
+  badge,
+  title,
+  text,
+  cta,
+  copyEmail,
+  copied,
+  selectedHint,
+  defaultSubject,
+  defaultBody,
+  optionsHeading,
+  options,
+} = Astro.props;
+
+const defaultHref = `mailto:${email}?subject=${encodeURIComponent(defaultSubject)}&body=${encodeURIComponent(defaultBody)}`;
+---
+
+<section
+  id="contacto"
+  class="relative overflow-hidden bg-navy py-20 text-white sm:py-28"
+  style="background-image: radial-gradient(circle at 86% 24%, rgb(255 75 31 / 0.16), transparent 42%), radial-gradient(circle at 12% 88%, rgb(125 217 52 / 0.10), transparent 38%);"
+  data-contact-root
+  data-email={email}
+  data-default-subject={defaultSubject}
+  data-default-body={defaultBody}
+  data-copy-label={copyEmail}
+  data-copied-label={copied}
+>
+  <div class="wrap relative z-10 grid items-center gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-16">
+    <div class="reveal">
+      <p class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-1.5 text-sm font-medium text-white/90">
+        <span class="relative inline-flex size-2.5 items-center justify-center" aria-hidden="true">
+          <span class="status-pulse absolute inline-flex size-full rounded-full bg-lime opacity-75"></span>
+          <span class="relative inline-flex size-2.5 rounded-full bg-lime"></span>
+        </span>
+        {badge}
+      </p>
+
+      <h2 class="mt-6 max-w-[14ch] text-[2.6rem] leading-[1.03] sm:text-6xl lg:text-[4.25rem]">{title}</h2>
+      <p class="mt-5 max-w-[32rem] text-lg leading-relaxed text-white/80 sm:text-xl">{text}</p>
+
+      <div class="mt-8 flex flex-wrap items-center gap-3">
+        <a
+          href={defaultHref}
+          data-contact-cta
+          class="group button bg-white text-navy hover:bg-lime hover:text-navy"
+        >
+          <span>{cta}</span>
+          <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ml-2 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">
+            <path d="M4 10h12M11 5l5 5-5 5" />
+          </svg>
+        </a>
+
+        <button
+          type="button"
+          data-copy-email
+          class="inline-flex min-h-12 cursor-pointer items-center gap-2 rounded-full border border-white/25 bg-white/[0.05] px-5 text-sm font-semibold text-white transition hover:border-white/50 hover:bg-white/[0.12]"
+        >
+          <span class="underline decoration-peach decoration-2 underline-offset-4">{email}</span>
+          <span data-copy-badge class="rounded-full bg-white/15 px-2.5 py-0.5 text-xs font-medium text-white/90">{copyEmail}</span>
+        </button>
+      </div>
+
+      <p
+        data-subject-preview
+        aria-live="polite"
+        class="mt-5 min-h-[1.5rem] text-sm text-white/70 opacity-0 transition-opacity duration-200"
+      >
+        {selectedHint} <span class="font-semibold text-lime" data-subject-text></span>
+      </p>
+    </div>
+
+    <div class="reveal">
+      <p class="text-sm font-semibold tracking-wider text-white/70 uppercase">{optionsHeading}</p>
+      <div class="mt-4 grid gap-3.5 sm:grid-cols-2">
+        {options.map((opt) => (
+          <button
+            type="button"
+            class="proposal-card group flex cursor-pointer flex-col items-start rounded-2xl border border-white/15 bg-white/[0.05] p-5 text-left transition duration-200 hover:-translate-y-0.5 hover:border-white/35 hover:bg-white/[0.09]"
+            aria-pressed="false"
+            data-proposal
+            data-subject={opt.subject}
+            data-body={opt.body}
+          >
+            <div class="flex w-full items-center justify-between gap-2">
+              <span class="inline-flex size-9 items-center justify-center rounded-xl bg-white/10 text-peach transition-colors duration-200 group-aria-pressed:bg-lime group-aria-pressed:text-navy">
+                {opt.icon === 'mvp' && (
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z" />
+                    <path d="M12 12l8-4.5M12 12v9M12 12L4 7.5" />
+                  </svg>
+                )}
+                {opt.icon === 'ai' && (
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 3c.5 4.2 3.8 7.5 8 8-4.2.5-7.5 3.8-8 8-.5-4.2-3.8-7.5-8-8 4.2-.5 7.5-3.8 8-8z" />
+                  </svg>
+                )}
+                {opt.icon === 'cloud' && (
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 18h10a4 4 0 0 0 .8-7.9A5.5 5.5 0 0 0 7.2 8.5 3.8 3.8 0 0 0 7 18z" />
+                  </svg>
+                )}
+                {opt.icon === 'audit' && (
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="6.5" />
+                    <path d="m16 16 4.5 4.5" />
+                    <path d="m8.8 11 1.7 1.7 3.2-3.4" />
+                  </svg>
+                )}
+              </span>
+              <span
+                class="flex size-5 items-center justify-center rounded-full border border-white/25 transition-colors duration-200 group-aria-pressed:border-lime group-aria-pressed:bg-lime group-aria-pressed:text-navy"
+                aria-hidden="true"
+              >
+                <svg viewBox="0 0 16 16" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" class="opacity-0 transition-opacity duration-200 group-aria-pressed:opacity-100">
+                  <path d="m3.5 8.5 3 3 6-6.5" />
+                </svg>
+              </span>
+            </div>
+            <h3 class="mt-4 text-lg font-bold text-white">{opt.title}</h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-white/75">{opt.text}</p>
+          </button>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (() => {
+    const root = document.querySelector('[data-contact-root]');
+    if (!root) return;
+    const email = root.getAttribute('data-email') || '';
+    const defaultSubject = root.getAttribute('data-default-subject') || '';
+    const defaultBody = root.getAttribute('data-default-body') || '';
+    const copyLabel = root.getAttribute('data-copy-label') || 'Copy';
+    const copiedLabel = root.getAttribute('data-copied-label') || 'Copied!';
+    const cta = root.querySelector('[data-contact-cta]');
+    const preview = root.querySelector('[data-subject-preview]');
+    const subjectText = root.querySelector('[data-subject-text]');
+    const copyBtn = root.querySelector('[data-copy-email]');
+    const copyBadge = root.querySelector('[data-copy-badge]');
+    const cards = Array.from(root.querySelectorAll('[data-proposal]'));
+
+    const updateMailto = () => {
+      const selected = cards.filter((c) => c.getAttribute('aria-pressed') === 'true');
+      const subject = selected.length
+        ? selected.map((c) => c.getAttribute('data-subject')).join(' + ')
+        : defaultSubject;
+      const body = selected.length
+        ? `${defaultBody}\n- ${selected.map((c) => c.getAttribute('data-body')).join('\n- ')}\n`
+        : defaultBody;
+      if (cta) {
+        cta.setAttribute('href', `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`);
+      }
+      if (preview && subjectText) {
+        if (selected.length) {
+          subjectText.textContent = subject;
+          preview.classList.remove('opacity-0');
+        } else {
+          subjectText.textContent = '';
+          preview.classList.add('opacity-0');
+        }
+      }
+    };
+
+    cards.forEach((card) => {
+      card.addEventListener('click', () => {
+        const next = card.getAttribute('aria-pressed') !== 'true';
+        card.setAttribute('aria-pressed', String(next));
+        card.classList.toggle('border-lime', next);
+        card.classList.toggle('bg-white/[0.12]', next);
+        card.classList.toggle('border-white/15', !next);
+        card.classList.toggle('bg-white/[0.05]', !next);
+        updateMailto();
+      });
+    });
+
+    if (copyBtn && copyBadge) {
+      let timer;
+      copyBtn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(email);
+          copyBadge.textContent = copiedLabel;
+          copyBadge.classList.add('bg-lime', 'text-navy');
+          copyBadge.classList.remove('bg-white/15', 'text-white/90');
+          clearTimeout(timer);
+          timer = setTimeout(() => {
+            copyBadge.textContent = copyLabel;
+            copyBadge.classList.remove('bg-lime', 'text-navy');
+            copyBadge.classList.add('bg-white/15', 'text-white/90');
+          }, 2200);
+        } catch {
+          window.location.href = `mailto:${email}`;
+        }
+      });
+    }
+  })();
+</script>
