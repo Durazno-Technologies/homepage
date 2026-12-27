@@ -27,6 +27,8 @@ export type TechKey =
   | 'gcp'
   | 'cloud-run'
   | 'firestore'
+  | 'firebase-auth'
+  | 'cloudwatch'
   | 'terraform'
   | 'docker'
   | 'claude-code'
@@ -57,8 +59,8 @@ export type TechKey =
 export type ProposalIcon = 'mvp' | 'ai' | 'cloud' | 'audit';
 
 export const email = 'hola@durazno.org';
-
-export const archivedReposUrl = 'https://github.com/socketsguru?tab=repositories&type=archived';
+export const whatsappNumber = '525951061576';
+export const whatsappDisplay = '+52 595 106 1576';
 
 export const social: { key: SocialKey; name: string; url: string; color: string }[] = [
   { key: 'linkedin', name: 'LinkedIn', url: 'https://www.linkedin.com/company/betelsecurity/', color: '#0A66C2' },
@@ -92,7 +94,7 @@ export const products: Product[] = [
       es: 'Cifra un archivo, lo parte en tres piezas y esconde cada una dentro de un video que se sigue viendo normal.',
       en: 'Encrypts a file, splits it into three pieces and hides each one inside a video that still plays normally.',
     },
-    stack: ['rust', 'aes', 'ffmpeg'],
+    stack: ['rust', 'ffmpeg'],
   },
   {
     id: 'mirna',
@@ -134,11 +136,16 @@ export const products: Product[] = [
 
 export const capabilities: {
   name: Text;
+  detail: Text;
   techs: TechKey[];
   proof: { name: string; href: string }[];
 }[] = [
   {
-    name: { es: 'Plataformas web', en: 'Web platforms' },
+    name: { es: 'Producto / MVP', en: 'Product / MVP' },
+    detail: {
+      es: 'Plataformas web, marketplaces y portales en producción.',
+      en: 'Web platforms, marketplaces and portals shipped to production.',
+    },
     techs: ['go', 'svelte', 'nextjs', 'typescript', 'astro', 'postgresql', 'sqlite'],
     proof: [
       { name: 'Rexo', href: '#rexo' },
@@ -147,7 +154,23 @@ export const capabilities: {
     ],
   },
   {
-    name: { es: 'Cloud', en: 'Cloud' },
+    name: { es: 'IA aplicada', en: 'Applied AI' },
+    detail: {
+      es: 'Automatización con LLMs, orquestación agéntica y flujos MCP.',
+      en: 'Production LLM automation, agentic orchestration and MCP workflows.',
+    },
+    techs: ['claude-code', 'codex', 'agy', 'mcp', 'openrouter', 'python', 'playwright'],
+    proof: [
+      { name: 'Cvelio', href: '#cvelio' },
+      { name: 'Rexo', href: '#rexo' },
+    ],
+  },
+  {
+    name: { es: 'Cloud y escalamiento', en: 'Cloud & scaling' },
+    detail: {
+      es: 'AWS y GCP con tiempo real (WebSockets, Valkey), colas y multimedia (FFmpeg, Gotenberg).',
+      en: 'AWS & GCP with real-time (WebSockets, Valkey), queues and media (FFmpeg, Gotenberg).',
+    },
     techs: ['aws-lambda', 'aws-s3', 'cloudfront', 'aws-sqs', 'cloud-run', 'firestore', 'terraform'],
     proof: [
       { name: 'GoS', href: '#gos' },
@@ -156,46 +179,24 @@ export const capabilities: {
     ],
   },
   {
-    name: { es: 'IA aplicada', en: 'Applied AI' },
-    techs: ['claude-code', 'codex', 'agy', 'mcp', 'openrouter', 'python', 'playwright'],
-    proof: [
-      { name: 'Cvelio', href: '#cvelio' },
-      { name: 'Rexo', href: '#rexo' },
-    ],
-  },
-  {
-    name: { es: 'Tiempo real', en: 'Real-time' },
-    techs: ['websockets', 'go', 'nodejs', 'redis', 'valkey', 'grpc', 'polling'],
-    proof: [
-      { name: 'Mirna', href: '#mirna' },
-      { name: 'Mirna Sockets', href: '#mirna-sockets' },
-      { name: 'Rexo', href: '#rexo' },
-    ],
-  },
-  {
-    name: { es: 'Seguridad', en: 'Security' },
-    techs: ['rust', 'aes', 'owasp', 'burp', 'aws-waf', 'jwt', 'ssm'],
+    name: { es: 'Seguridad · Betel Security', en: 'Security · Betel Security' },
+    detail: {
+      es: 'Pentesting OWASP, cifrado AES-256 / Ed25519, gestión SSM y hardening.',
+      en: 'OWASP pentesting, AES-256 / Ed25519 encryption, SSM secrets and hardening.',
+    },
+    techs: ['rust', 'owasp', 'burp', 'aws-waf', 'firebase-auth', 'cloudwatch', 'docker'],
     proof: [
       { name: 'Stegi', href: '#stegi' },
       { name: 'Rexo', href: '#rexo' },
       { name: 'GoS', href: '#gos' },
-    ],
-  },
-  {
-    name: { es: 'Multimedia', en: 'Multimedia' },
-    techs: ['ffmpeg', 'gotenberg', 'ghostscript', 'latex', 'sharp', 'aws-s3'],
-    proof: [
-      { name: 'GoS', href: '#gos' },
-      { name: 'Stegi', href: '#stegi' },
-      { name: 'Cvelio', href: '#cvelio' },
     ],
   },
 ];
 
 export const copy = {
   es: {
-    title: 'Durazno | Software a la medida',
-    description: 'Durazno diseña, desarrolla y opera plataformas web, sistemas en la nube y productos con inteligencia artificial.',
+    title: 'Durazno | Tu plataforma, en producción en meses',
+    description: 'Diseñamos, desarrollamos y aseguramos productos web con pagos, IA y nube. Después del lanzamiento, podemos operarla contigo mes a mes.',
     skip: 'Ir al contenido',
     nav: { projects: 'Proyectos', services: 'Servicios', contact: 'Contacto' },
     langSwitch: {
@@ -204,12 +205,14 @@ export const copy = {
       enLabel: 'English (US)',
     },
     hero: {
-      title: 'Software a la medida, en línea y funcionando',
-      text: 'Diseñamos, desarrollamos y operamos plataformas web, sistemas en la nube y productos con IA.',
-      cta: 'Mándanos un mensaje',
+      title: 'Tu plataforma, en producción en meses.',
+      text: 'Diseñamos, desarrollamos y aseguramos productos web con pagos, IA y nube. Después del lanzamiento, podemos operarla contigo mes a mes.',
+      cta: 'Hablemos de tu proyecto',
     },
     clients: {
-      title: 'Proyectos',
+      title: 'Proyectos para clientes',
+      postCtaText: '¿Necesitas construir algo así?',
+      postCtaButton: 'Hablemos de tu proyecto',
       rexo: {
         shipped: 'Lanzado en 3 meses',
         summary: 'Marketplace mexicano de refacciones automotrices que conecta talleres mecánicos con refaccionarias.',
@@ -226,100 +229,87 @@ export const copy = {
       },
     },
     products: { title: 'Productos', text: 'También construimos nuestras propias ideas. Están en línea y las puedes probar hoy.' },
-    sockets: {
-      title: 'Mirna Sockets',
-      text: 'Plataforma para publicar servidores de WebSockets desde el navegador. Escribías tu código, lo publicabas con un botón y recibías una dirección lista para conectarte, con la consola en vivo.',
-      note: 'Llegó a tener muchas visitas al mes. Hoy está archivada, pero su código sigue abierto.',
-      action: 'Publicar',
-      deploying: 'Publicando…',
-      deployed: 'En línea',
-      consoleLine: '> 3 devs online: [{"name":"ana","state":"🚀"},{"name":"luis","state":"😎"},{"name":"mia","state":"🥳"}]',
-      archivedRepos: 'Ver repositorios archivados',
-      stack: ['nodejs', 'redis', 'nextjs', 'aws'] as TechKey[],
-    },
-    building: {
-      title: 'Forbidden Memories Online',
-      text: 'Duelos de cartas en línea entre dos jugadores, inspirados en el clásico de PlayStation.',
-      note: 'Proyecto de fans, sin afiliación con Konami.',
-      link: 'Ver el código',
-      stack: ['go', 'rust', 'grpc'] as TechKey[],
-    },
     services: {
       title: 'Servicios',
       caption: 'Servicios, tecnologías y proyectos de Durazno',
       headers: {
-        area: 'Área',
+        area: 'Servicio',
         tech: 'Tecnologías',
         proof: 'Proyectos',
+      },
+      retainer: {
+        badge: 'Opcional',
+        title: 'Operación mensual continua',
+        text: 'Después del lanzamiento podemos seguir operando tu plataforma: monitoreo automatizado 24/7, mantenimiento, parches de seguridad y mejoras mes a mes.',
+        cta: 'Preguntar por operación mensual',
+        waText: 'Hola Durazno, me interesa la operación mensual continua para una plataforma.',
       },
     },
     how: {
       title: 'Cómo trabajamos',
-      subtitle: 'Ingeniería rápida, código seguro e integraciones listas para producción.',
-      metrics: [
-        { value: '3 meses', label: 'Rexo en producción (marketplace + 3 portales)' },
-        { value: '1 mes', label: 'GoS en campo (webapp mobile-first + panel + reportes)' },
-        { value: '100%', label: 'Pentesting propio antes de cada lanzamiento' },
-      ],
+      subtitle: 'Un proceso claro de inicio a operación.',
       items: [
-        { step: '01', name: 'Velocidad con arquitectura', text: 'Llevamos sistemas complejos a producción en semanas — Rexo en 3 meses y GoS en 1 mes.' },
-        { step: '02', name: 'Integraciones reales', text: 'Conectamos pagos, facturación CFDI, logística, correos y APIs externas sin fricción.' },
-        { step: '03', name: 'Código seguro y pentesting', text: 'Seguridad desde el diseño y pentesting propio a cada sitio que construimos.' },
-        { step: '04', name: 'Avances en vivo y operación', text: 'Pruebas versiones reales cada semana; el mismo equipo despliega y monitorea.' },
+        { step: '01', name: 'Alcance y arquitectura', text: 'Definimos objetivos, stack y entregables concretos antes de escribir la primera línea.' },
+        { step: '02', name: 'Integraciones y entregas semanales', text: 'Conectamos pagos, ERPs, facturación CFDI, logística y correo mientras pruebas avances reales cada semana.' },
+        { step: '03', name: 'Seguridad con Betel Security', text: 'Nuestra filial de ciberseguridad valida código seguro, ejecuta pentesting OWASP y aplica retest antes de lanzar.' },
+        { step: '04', name: 'Lanzamiento y operación opcional', text: 'Desplegamos en producción con monitoreo automatizado 24/7 y opción de operación mensual continua.' },
       ],
     },
     contact: {
-      badge: 'Respuesta rápida · < 1 hora',
+      badge: 'Respondemos en < 1 h · L–V 9–18 h (CDMX)',
       title: 'Hablemos',
-      text: 'Cuéntanos qué tienes en mente. Te ayudamos a dar el primer paso.',
-      cta: 'Mándanos un mensaje',
-      selectedHint: 'Asunto listo:',
+      text: 'Cuéntanos qué problema quieres resolver y en qué fecha te gustaría salir. Te respondemos directo por WhatsApp.',
+      cta: 'Escribir por WhatsApp',
+      emailFallback: '¿Prefieres correo?',
+      trustLine: 'Ciudad de México (UTC−6) · NDA disponible',
+      selectedHint: 'Mensaje listo para WhatsApp:',
       subject: 'Hola Durazno — quiero platicar de un proyecto',
-      defaultBody: 'Hola equipo de Durazno,\n\nQuiero contarles sobre un proyecto:\n',
+      defaultMessage: 'Hola Durazno, quiero platicarles sobre un proyecto.',
       optionsHeading: 'Elige un punto de partida (opcional)',
       options: [
         {
           id: 'mvp',
           icon: 'mvp' as ProposalIcon,
-          title: 'Producto / MVP desde cero',
-          text: 'Plataformas web, marketplaces o SaaS con pagos, facturación y logística listos en semanas.',
-          subject: 'Producto / MVP desde cero',
-          body: 'Buscamos construir una plataforma web, marketplace o SaaS desde cero con integraciones listas.',
+          title: 'Producto / MVP',
+          text: 'Plataformas web, marketplaces o portales listos para operar.',
+          subject: 'Producto / MVP',
+          prompt: 'construir un producto o plataforma web desde cero',
         },
         {
           id: 'ai',
           icon: 'ai' as ProposalIcon,
-          title: 'IA aplicada a tu flujo',
-          text: 'Automatización con LLMs, orquestación agéntica y flujos con herramientas (MCP) en producción.',
-          subject: 'IA aplicada a nuestro flujo',
-          body: 'Queremos integrar automatización con LLMs, orquestación agéntica y MCP en nuestro flujo.',
+          title: 'IA aplicada',
+          text: 'Automatiza procesos con LLMs, agentes y flujos reales.',
+          subject: 'IA aplicada',
+          prompt: 'automatizar un proceso con IA aplicada',
         },
         {
           id: 'cloud',
           icon: 'cloud' as ProposalIcon,
-          title: 'Cloud & Escalamiento',
-          text: 'AWS y GCP con DevSecOps, alertas automatizadas multicanal y optimización de costos.',
+          title: 'Cloud y escalamiento',
+          text: 'AWS y GCP con DevSecOps, alertas y optimización de costos.',
           subject: 'Cloud y escalamiento',
-          body: 'Necesitamos arquitectura AWS/GCP con DevSecOps, alertas automatizadas y optimización de costos.',
+          prompt: 'mejorar o escalar nuestra infraestructura en AWS/GCP',
         },
         {
           id: 'audit',
           icon: 'audit' as ProposalIcon,
-          title: 'Seguridad, Pentest & Auditoría',
-          text: 'Pentesting web y APIs, simulaciones automatizadas de phishing y hardening de infraestructura.',
-          subject: 'Seguridad, Pentest y Auditoría',
-          body: 'Queremos pentesting web/API, simulaciones de phishing automatizadas o hardening de seguridad.',
+          title: 'Seguridad y pentesting',
+          text: 'Auditoría OWASP, pentest web/API y hardening por Betel Security.',
+          subject: 'Seguridad y pentesting',
+          prompt: 'una auditoría o pentesting con Betel Security',
         },
       ],
     },
-    status: { live: 'En línea', private: 'En producción, acceso privado', building: 'En desarrollo', offline: 'Archivado, código abierto' },
+    status: { live: 'En línea', private: 'En producción, acceso privado' },
     visit: 'Visitar',
     screenshot: 'Pantalla de inicio de',
+    footerNote: 'Ciberseguridad y pentesting por Betel Security (filial de Durazno) · Ingeniería y código abierto en SocketsGuru.',
     rights: 'Todos los derechos reservados.',
   },
   en: {
-    title: 'Durazno | Custom software',
-    description: 'Durazno designs, builds and runs web platforms, cloud systems and AI products.',
+    title: 'Durazno | Your platform, live in months',
+    description: 'We design, build and secure web products with payments, AI and cloud infrastructure. After launch, we can run it with you month to month.',
     skip: 'Skip to content',
     nav: { projects: 'Projects', services: 'Services', contact: 'Contact' },
     langSwitch: {
@@ -328,12 +318,14 @@ export const copy = {
       enLabel: 'English (US)',
     },
     hero: {
-      title: 'Custom software, live and working',
-      text: 'We design, build and run web platforms, cloud systems and AI products.',
-      cta: 'Send us a message',
+      title: 'Your platform, live in months.',
+      text: 'We design, build and secure web products with payments, AI and cloud infrastructure. After launch, we can run it with you month to month.',
+      cta: "Let's talk about your project",
     },
     clients: {
       title: 'Client work',
+      postCtaText: 'Need to build something like this?',
+      postCtaButton: "Let's talk about your project",
       rexo: {
         shipped: 'Shipped in 3 months',
         summary: 'A Mexican auto parts marketplace that connects repair shops with parts stores.',
@@ -350,95 +342,82 @@ export const copy = {
       },
     },
     products: { title: 'Products', text: 'We build our own ideas too. These are live, and you can try them today.' },
-    sockets: {
-      title: 'Mirna Sockets',
-      text: 'A platform for publishing WebSocket servers from the browser. You wrote your code, deployed it with one button and got an address ready to connect to, with a live console.',
-      note: 'It drew many visits every month. It is archived today, but its code is still open.',
-      action: 'Deploy',
-      deploying: 'Deploying…',
-      deployed: 'Live',
-      consoleLine: '> 3 devs online: [{"name":"ana","state":"🚀"},{"name":"luis","state":"😎"},{"name":"mia","state":"🥳"}]',
-      archivedRepos: 'View archived repos',
-      stack: ['nodejs', 'redis', 'nextjs', 'aws'] as TechKey[],
-    },
-    building: {
-      title: 'Forbidden Memories Online',
-      text: 'Online card duels for two players, inspired by the PlayStation classic.',
-      note: 'A fan project, not affiliated with Konami.',
-      link: 'See the code',
-      stack: ['go', 'rust', 'grpc'] as TechKey[],
-    },
     services: {
       title: 'Services',
       caption: 'Durazno services, technologies and proof projects',
       headers: {
-        area: 'Area',
+        area: 'Service',
         tech: 'Technologies',
         proof: 'Projects',
+      },
+      retainer: {
+        badge: 'Optional',
+        title: 'Optional monthly operations',
+        text: 'After launch we can keep running your platform with you: 24/7 automated monitoring, maintenance, security patches and ongoing improvements.',
+        cta: 'Ask about monthly operations',
+        waText: 'Hi Durazno, I am interested in optional monthly operations for a platform.',
       },
     },
     how: {
       title: 'How we work',
-      subtitle: 'Fast engineering, secure code and production-ready integrations.',
-      metrics: [
-        { value: '3 months', label: 'Rexo in production (marketplace + 3 portals)' },
-        { value: '1 month', label: 'GoS in the field (mobile-first webapp + dashboard + reports)' },
-        { value: '100%', label: 'In-house pentesting before every launch' },
-      ],
+      subtitle: 'A clear path from kickoff to live operations.',
       items: [
-        { step: '01', name: 'Speed with architecture', text: 'We ship complex systems to production in weeks — Rexo in 3 months and GoS in 1 month.' },
-        { step: '02', name: 'Real-world integrations', text: 'We wire up payments, electronic invoicing, logistics, email and external APIs seamlessly.' },
-        { step: '03', name: 'Secure code & pentesting', text: 'Security by design: we audit and run in-house pentesting on every platform we build.' },
-        { step: '04', name: 'Live builds & continuous ops', text: 'You test live versions every week; the same team ships and monitors.' },
+        { step: '01', name: 'Scope & architecture', text: 'We define goals, stack and concrete deliverables before writing the first line of code.' },
+        { step: '02', name: 'Integrations & weekly demos', text: 'We wire up payments, ERPs, logistics, email and APIs while you test live builds every week.' },
+        { step: '03', name: 'Security by Betel Security', text: 'Our cybersecurity arm reviews code, runs OWASP pentesting and retests before launch.' },
+        { step: '04', name: 'Launch & optional monthly ops', text: 'We ship to production with 24/7 automated monitoring and optional month-to-month operation.' },
       ],
     },
     contact: {
-      badge: 'Fast reply · < 1 hour',
+      badge: 'Reply within 1 business hour · Mon–Fri 9–6 (UTC−6)',
       title: "Let's talk",
-      text: "Tell us what you have in mind. We'll help you figure out the next step.",
-      cta: 'Send us a message',
-      selectedHint: 'Ready subject:',
+      text: 'Tell us the problem you want to solve and your target timeline. Message us directly on WhatsApp.',
+      cta: 'Message us on WhatsApp',
+      emailFallback: 'Prefer email?',
+      trustLine: 'Mexico-based nearshore team · US-friendly hours (UTC−6) · NDA available',
+      selectedHint: 'WhatsApp message ready:',
       subject: 'Hi Durazno — let’s talk about a project',
-      defaultBody: 'Hi Durazno team,\n\nI want to tell you about a project:\n',
+      defaultMessage: 'Hi Durazno, I want to talk about a project.',
       optionsHeading: 'Pick a starting point (optional)',
       options: [
         {
           id: 'mvp',
           icon: 'mvp' as ProposalIcon,
-          title: 'Product / MVP from scratch',
-          text: 'Web platforms, marketplaces or SaaS with payments, billing & logistics shipped in weeks.',
-          subject: 'Product / MVP from scratch',
-          body: 'We are looking to build a web platform, marketplace or SaaS from scratch with real-world integrations.',
+          title: 'Product / MVP',
+          text: 'Web platforms, marketplaces or portals shipped to production.',
+          subject: 'Product / MVP',
+          prompt: 'building a web product or platform from scratch',
         },
         {
           id: 'ai',
           icon: 'ai' as ProposalIcon,
-          title: 'Applied AI for your workflow',
-          text: 'Production LLM automation, agentic orchestration and tool-use workflows (MCP).',
-          subject: 'Applied AI for our workflow',
-          body: 'We want to integrate production LLM automation, agentic orchestration and MCP into our workflow.',
+          title: 'Applied AI',
+          text: 'Automate workflows with LLMs, agents and real tools.',
+          subject: 'Applied AI',
+          prompt: 'automating a workflow with applied AI',
         },
         {
           id: 'cloud',
           icon: 'cloud' as ProposalIcon,
-          title: 'Cloud & Scaling',
-          text: 'AWS & GCP with DevSecOps, automated multi-channel alerts and cost optimization.',
-          subject: 'Cloud & Scaling',
-          body: 'We need AWS/GCP architecture with DevSecOps, automated multi-channel alerts and cost optimization.',
+          title: 'Cloud & scaling',
+          text: 'AWS & GCP with DevSecOps, alerts and cost optimization.',
+          subject: 'Cloud & scaling',
+          prompt: 'scaling or improving our AWS/GCP infrastructure',
         },
         {
           id: 'audit',
           icon: 'audit' as ProposalIcon,
-          title: 'Security, Pentest & Audit',
-          text: 'Web & API pentesting, automated phishing simulations and infrastructure hardening.',
-          subject: 'Security, Pentest & Audit',
-          body: 'We want web/API pentesting, automated phishing simulations or infrastructure hardening.',
+          title: 'Security & pentesting',
+          text: 'OWASP audits, web/API pentesting and hardening by Betel Security.',
+          subject: 'Security & pentesting',
+          prompt: 'a security audit or pentest with Betel Security',
         },
       ],
     },
-    status: { live: 'Live', private: 'In production, private access', building: 'In development', offline: 'Archived, open source' },
+    status: { live: 'Live', private: 'In production, private access' },
     visit: 'Visit',
     screenshot: 'Home screen of',
+    footerNote: 'Cybersecurity & pentesting by Betel Security (a Durazno subsidiary) · Engineering & open source at SocketsGuru.',
     rights: 'All rights reserved.',
   },
 } as const;

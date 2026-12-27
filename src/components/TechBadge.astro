@@ -26,6 +26,8 @@ const labels: Record<TechKey, string> = {
   gcp: 'Google Cloud',
   'cloud-run': 'Cloud Run',
   firestore: 'Firestore',
+  'firebase-auth': 'Firebase Auth',
+  cloudwatch: 'CloudWatch',
   terraform: 'Terraform',
   docker: 'Docker',
   'claude-code': 'Claude Code',
@@ -176,6 +178,18 @@ const sizeClass = compact ? 'size-3.5 shrink-0' : 'size-4 shrink-0';
       <path d="M12 3 4.5 6.4v3.2L12 6.2l7.5 3.4V6.4L12 3z" fill="#FFCA28" />
       <path d="M12 8.2 4.5 11.6v3.2L12 11.4l7.5 3.4v-3.2L12 8.2z" fill="#FFA000" />
       <path d="M12 13.4 4.5 16.8v2.6L12 22l7.5-2.6v-2.6L12 13.4z" fill="#F57C00" />
+    </svg>
+  )}
+  {tech === 'firebase-auth' && (
+    <svg viewBox="0 0 24 24" class={sizeClass} aria-hidden="true">
+      <path d="M5.5 17.5 8 4.2c.2-1 1.6-1.2 2-.2l2.2 4.4L15 5c.6-.8 1.9-.6 2.1.5l1.4 12-6.5 3.8-6.5-3.8z" fill="#FFA000" />
+      <path d="M12 21.3 18.5 17.5l-1.4-12c-.2-1.1-1.5-1.3-2.1-.5L5.5 17.5 12 21.3z" fill="#FFCA28" />
+    </svg>
+  )}
+  {tech === 'cloudwatch' && (
+    <svg viewBox="0 0 24 24" class={sizeClass} aria-hidden="true">
+      <rect width="24" height="24" rx="5" fill="#E7157B" />
+      <path d="M4 13h3.2l2-4.8 3.2 8 2.2-5 1.8 1.8H20" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
     </svg>
   )}
   {tech === 'terraform' && (
