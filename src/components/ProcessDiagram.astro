@@ -16,25 +16,75 @@ interface Props {
 
 const { lang, title, subtitle, items } = Astro.props;
 
-const integrations = lang === 'es'
+const cardTags: { name: string; color: string }[][] = lang === 'es'
   ? [
-      { name: 'Stripe', color: '#635BFF' },
-      { name: 'Mercado Pago', color: '#009EE3' },
-      { name: 'Openpay', color: '#00A8E8' },
-      { name: 'SAP', color: '#0FAAFF' },
-      { name: 'BBVA', color: '#004481' },
-      { name: 'Facturama · SAT', color: '#00A859' },
-      { name: 'Uber Direct', color: '#111111' },
-      { name: 'Amazon SES', color: '#DD344C' },
+      [
+        { name: 'Extreme Programming', color: '#FF4B1F' },
+        { name: 'TDD', color: '#10B981' },
+        { name: 'CI/CD', color: '#2563EB' },
+        { name: 'IaC', color: '#7B42BC' },
+        { name: 'Pair & AI Coding', color: '#201E47' },
+      ],
+      [
+        { name: 'Stripe', color: '#635BFF' },
+        { name: 'Mercado Pago', color: '#009EE3' },
+        { name: 'Openpay', color: '#00A8E8' },
+        { name: 'SAP', color: '#0FAAFF' },
+        { name: 'BBVA', color: '#004481' },
+        { name: 'Facturama · SAT', color: '#00A859' },
+        { name: 'Uber Direct', color: '#111111' },
+        { name: 'Amazon SES', color: '#DD344C' },
+      ],
+      [
+        { name: 'Betel Security', color: '#201E47' },
+        { name: 'OWASP Top 10', color: '#0F172A' },
+        { name: 'Pentest Web & API', color: '#DD344C' },
+        { name: 'Burp Suite', color: '#FF6633' },
+        { name: 'Retest incluido', color: '#4CA80B' },
+        { name: 'Hardening', color: '#2563EB' },
+      ],
+      [
+        { name: 'Monitoreo 24/7', color: '#4CA80B' },
+        { name: 'CloudWatch', color: '#E7157B' },
+        { name: 'Alertas SNS', color: '#FF9900' },
+        { name: 'Respaldos diarios', color: '#2563EB' },
+        { name: 'Zero-Downtime', color: '#201E47' },
+        { name: 'Operación mensual', color: '#FF4B1F' },
+      ],
     ]
   : [
-      { name: 'Stripe', color: '#635BFF' },
-      { name: 'Mercado Pago', color: '#009EE3' },
-      { name: 'Openpay', color: '#00A8E8' },
-      { name: 'SAP', color: '#0FAAFF' },
-      { name: 'BBVA', color: '#004481' },
-      { name: 'Uber Direct', color: '#111111' },
-      { name: 'Amazon SES', color: '#DD344C' },
+      [
+        { name: 'Extreme Programming', color: '#FF4B1F' },
+        { name: 'TDD', color: '#10B981' },
+        { name: 'CI/CD', color: '#2563EB' },
+        { name: 'IaC', color: '#7B42BC' },
+        { name: 'Pair & AI Coding', color: '#201E47' },
+      ],
+      [
+        { name: 'Stripe', color: '#635BFF' },
+        { name: 'Mercado Pago', color: '#009EE3' },
+        { name: 'Openpay', color: '#00A8E8' },
+        { name: 'SAP', color: '#0FAAFF' },
+        { name: 'BBVA', color: '#004481' },
+        { name: 'Uber Direct', color: '#111111' },
+        { name: 'Amazon SES', color: '#DD344C' },
+      ],
+      [
+        { name: 'Betel Security', color: '#201E47' },
+        { name: 'OWASP Top 10', color: '#0F172A' },
+        { name: 'Pentest Web & API', color: '#DD344C' },
+        { name: 'Burp Suite', color: '#FF6633' },
+        { name: 'Retest included', color: '#4CA80B' },
+        { name: 'Hardening', color: '#2563EB' },
+      ],
+      [
+        { name: '24/7 Monitoring', color: '#4CA80B' },
+        { name: 'CloudWatch', color: '#E7157B' },
+        { name: 'SNS Alerts', color: '#FF9900' },
+        { name: 'Daily Backups', color: '#2563EB' },
+        { name: 'Zero-Downtime', color: '#201E47' },
+        { name: 'Monthly Ops', color: '#FF4B1F' },
+      ],
     ];
 ---
 
@@ -99,16 +149,16 @@ const integrations = lang === 'es'
           <h3 class="mt-5 text-xl">{item.name}</h3>
           <p class="mt-2.5 text-[15px] leading-relaxed text-navy/80">{item.text}</p>
 
-          {idx === 1 && (
-            <div class="mt-4 flex flex-wrap gap-1.5 border-t border-silver/70 pt-3.5">
-              {integrations.map((brand) => (
+          <div class="mt-auto pt-5">
+            <div class="flex flex-wrap gap-1.5 border-t border-silver/70 pt-3.5">
+              {cardTags[idx].map((tag) => (
                 <span class="inline-flex items-center gap-1 rounded-full border border-navy/10 bg-mist/80 px-2 py-0.5 text-[11px] font-bold text-navy">
-                  <span class="size-2 shrink-0 rounded-full" style={`background:${brand.color}`} aria-hidden="true"></span>
-                  {brand.name}
+                  <span class="size-2 shrink-0 rounded-full" style={`background:${tag.color}`} aria-hidden="true"></span>
+                  {tag.name}
                 </span>
               ))}
             </div>
-          )}
+          </div>
         </li>
       ))}
     </ol>
