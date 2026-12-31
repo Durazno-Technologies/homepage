@@ -245,27 +245,30 @@ const compizSlides = [
           <p class="mt-4 max-w-[38rem] text-lg leading-relaxed text-navy/85">{t.products.text}</p>
         </div>
         <div class="mt-10 grid gap-x-8 gap-y-14 sm:mt-14 md:grid-cols-2">
+          {/* Si la última queda sola en su fila, ocupa las dos columnas: imagen a la izquierda y texto a la derecha. */}
           {products.map((product) => (
-            <article id={product.id} class="reveal">
+            <article id={product.id} class="reveal md:last:odd:col-span-2 md:last:odd:grid md:last:odd:grid-cols-2 md:last:odd:items-center md:last:odd:gap-x-8">
               <a href={product.url} {...external} class="group block" aria-label={`${t.visit} ${product.name}`}>
                 <div class="flex aspect-[16/10] items-center justify-center overflow-hidden rounded-2xl p-4 sm:p-6" style={`background:${product.ground}`}>
                   <Image src={product.image} alt={`${t.screenshot} ${product.name}`} widths={[500, 1000]} sizes="(min-width: 768px) 520px, 84vw" class="window max-h-full w-auto max-w-full object-contain transition-transform duration-300 group-hover:-translate-y-1.5 group-hover:scale-[1.015] motion-reduce:transition-none" />
                 </div>
               </a>
-              <div class="mt-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-                <h3 class="text-2xl sm:text-3xl">{product.name}</h3>
-                <Status state="live">{t.status.live}</Status>
+              <div>
+                <div class="mt-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+                  <h3 class="text-2xl sm:text-3xl">{product.name}</h3>
+                  <Status state="live">{t.status.live}</Status>
+                </div>
+                <p class="mt-2 text-lg leading-relaxed text-navy/85">{product.summary[lang]}</p>
+                <div class="mt-3 flex flex-wrap gap-1.5">
+                  {product.stack.map((tech) => <TechBadge tech={tech} compact />)}
+                </div>
+                <a href={product.url} {...external} class="mt-3 inline-flex items-center gap-1 py-1.5 font-semibold underline decoration-peach decoration-2 underline-offset-4 transition hover:text-peach hover:decoration-4">
+                  <span>{product.url.replace('https://', '')}</span>
+                  <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 11 11 5M6.5 5H11v4.5" />
+                  </svg>
+                </a>
               </div>
-              <p class="mt-2 text-lg leading-relaxed text-navy/85">{product.summary[lang]}</p>
-              <div class="mt-3 flex flex-wrap gap-1.5">
-                {product.stack.map((tech) => <TechBadge tech={tech} compact />)}
-              </div>
-              <a href={product.url} {...external} class="mt-3 inline-flex items-center gap-1 py-1.5 font-semibold underline decoration-peach decoration-2 underline-offset-4 transition hover:text-peach hover:decoration-4">
-                <span>{product.url.replace('https://', '')}</span>
-                <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M5 11 11 5M6.5 5H11v4.5" />
-                </svg>
-              </a>
             </article>
           ))}
         </div>

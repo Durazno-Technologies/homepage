@@ -3,6 +3,7 @@ import anti from '../assets/proyectos/anti.webp';
 import cvelio from '../assets/proyectos/cvelio.webp';
 import mirna from '../assets/proyectos/mirna.webp';
 import stegi from '../assets/proyectos/stegi.webp';
+import yugi from '../assets/proyectos/yugi.webp';
 
 export type Lang = 'es' | 'en';
 type Text = Record<Lang, string>;
@@ -131,6 +132,18 @@ export const products: Product[] = [
       en: 'Turns one career profile into a resume tailored to each job posting. It is open source.',
     },
     stack: ['python', 'sqlite', 'latex', 'claude-code'],
+  },
+  {
+    id: 'yugi',
+    name: 'Forbidden Memories Online',
+    url: 'https://yugi.durazno.org',
+    image: yugi,
+    ground: '#F3E4C2',
+    summary: {
+      es: 'Duelos de cartas 1 contra 1 al estilo del clásico de PS1. Juegas contra la máquina, en línea o con un amigo por QR, sin registro.',
+      en: 'One-on-one card duels in the style of the PS1 classic. Play the computer, someone online or a friend via QR, with no sign-up.',
+    },
+    stack: ['svelte', 'typescript', 'websockets'],
   },
 ];
 
